@@ -1,0 +1,64 @@
+meta {
+  name: BB-36 Tambah riwayat pendidikan
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/educations
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "code": "E08",
+    "name": "D4 Teknik Informatika",
+    "allows_ongoing": true,
+    "symptoms": [
+      {
+        "symptom_code": "G15",
+        "cf_graduated": 0.6,
+        "cf_ongoing": 0
+      },
+      {
+        "symptom_code": "G21",
+        "cf_graduated": 1,
+        "cf_ongoing": 0.6
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  bru.setVar("idE08", res.getBody().id);
+}
+
+tests {
+  test("symptoms berisi 2 butir, yaitu G15 dan G21", function () {
+    const codes = res.getBody().symptoms.map((row) => row.symptom_code);
+    expect(codes).to.have.members(["G15", "G21"]);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: POST /v1/educations dengan { code: "E08", name: "D4 Teknik Informatika", allows_ongoing: true, symptoms: [{ symptom_code: "G15", cf_graduated: 0.6, cf_ongoing: 0 }, { symptom_code: "G21", cf_graduated: 1, cf_ongoing: 0.6 }] }.
+  - Hasil yang diharapkan: 201, symptoms berisi 2 butir. id disimpan ke idE08.
+}

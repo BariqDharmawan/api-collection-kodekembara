@@ -1,0 +1,43 @@
+meta {
+  name: BB-24 Registrasi pengguna baru
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/auth/register
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "name": "Budi",
+    "email": "budi@mail.com",
+    "password": "rahasia123"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+tests {
+  test("Role pengguna baru adalah user", function () {
+    expect(res.getBody().role).to.equal("user");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: Register dengan name "Budi", email "budi@mail.com", dan password "rahasia123".
+  - Hasil yang diharapkan: 201, role = user.
+}

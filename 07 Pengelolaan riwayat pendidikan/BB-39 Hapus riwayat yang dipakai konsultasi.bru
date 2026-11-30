@@ -1,0 +1,39 @@
+meta {
+  name: BB-39 Hapus riwayat yang dipakai konsultasi
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{APP_DOMAIN}}/v1/educations/{{idE07}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 409
+}
+
+tests {
+  test("Respons berisi pesan kesalahan", function () {
+    expect(res.getBody().message).to.be.a("string").and.not.be.empty;
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: DELETE /v1/educations/{{idE07}}.
+  - Hasil yang diharapkan: 409, karena E07 sudah dipakai konsultasi BB-35.
+}

@@ -1,0 +1,40 @@
+meta {
+  name: BB-29 Ambil riwayat konsultasi pengguna
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{APP_DOMAIN}}/v1/me/consultations
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Data berisi tepat 1 butir, yaitu konsultasi yang disimpan", function () {
+    const ids = res.getBody().data.map((row) => row.consultation_id);
+    expect(ids).to.deep.equal([bru.getVar("guestConsultationId")]);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: GET /v1/me/consultations dengan {{userToken}}.
+  - Hasil yang diharapkan: 200, data berisi tepat 1 butir dengan consultation_id = {{guestConsultationId}}.
+}

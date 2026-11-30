@@ -1,0 +1,52 @@
+meta {
+  name: BB-13 Ubah CF pakar rule
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{APP_DOMAIN}}/v1/rules/{{idR01}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "code": "R01",
+    "career_code": "P01",
+    "expert_cf": 0.85,
+    "symptoms": [
+      "G01",
+      "G05",
+      "G08"
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("expert_cf bernilai 0.85", function () {
+    expect(res.getBody().expert_cf).to.equal(0.85);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: PUT /v1/rules/{{idR01}} dengan { code: "R01", career_code: "P01", expert_cf: 0.85, symptoms: ["G01", "G05", "G08"] }.
+  - Hasil yang diharapkan: 200, expert_cf 0.85.
+}

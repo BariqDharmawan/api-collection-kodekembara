@@ -1,0 +1,35 @@
+meta {
+  name: BB-08 Ambil konsultasi yang tidak ada
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{APP_DOMAIN}}/v1/consultations/00000000-0000-0000-0000-000000000000
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 404
+}
+
+tests {
+  test("Respons berisi pesan kesalahan", function () {
+    expect(res.getBody().message).to.be.a("string").and.not.be.empty;
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: GET /v1/consultations/00000000-0000-0000-0000-000000000000.
+  - Hasil yang diharapkan: 404.
+}

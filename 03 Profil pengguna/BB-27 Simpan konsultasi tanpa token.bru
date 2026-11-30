@@ -1,0 +1,35 @@
+meta {
+  name: BB-27 Simpan konsultasi tanpa token
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations/{{guestConsultationId}}/save
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 401
+}
+
+tests {
+  test("Respons berisi pesan kesalahan", function () {
+    expect(res.getBody().message).to.be.a("string").and.not.be.empty;
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: Request yang sama dengan BB-26, tanpa token.
+  - Hasil yang diharapkan: 401.
+}

@@ -1,0 +1,41 @@
+meta {
+  name: BB-35 Cek jawaban turunan tersimpan
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{APP_DOMAIN}}/v1/consultations/{{bb35ConsultationId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("answers memuat G20 bernilai 0.6", function () {
+    const answer = res.getBody().answers.find((row) => row.symptom_code === "G20");
+    expect(answer.user_cf).to.equal(0.6);
+  });
+
+  test("answers memuat G21 bernilai 1", function () {
+    const answer = res.getBody().answers.find((row) => row.symptom_code === "G21");
+    expect(answer.user_cf).to.equal(1);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: Cek tersimpan: GET /v1/consultations/{{bb35ConsultationId}}.
+  - Hasil yang diharapkan: 200, answers memuat G20 bernilai 0.6 dan G21 bernilai 1.
+}

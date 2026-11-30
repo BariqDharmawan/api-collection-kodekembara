@@ -1,0 +1,46 @@
+meta {
+  name: BB-05 Kirim nilai CF di luar rentang
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "answers": [
+      {
+        "symptom_code": "G01",
+        "user_cf": 1.5
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+tests {
+  test("Pesan: Nilai CF tidak valid", function () {
+    expect(res.getBody().message).to.equal("Nilai CF tidak valid");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: G01 dengan user_cf 1.5.
+  - Hasil yang diharapkan: 422, "Nilai CF tidak valid".
+}

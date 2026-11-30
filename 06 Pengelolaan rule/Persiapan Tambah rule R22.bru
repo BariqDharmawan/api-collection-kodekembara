@@ -1,0 +1,51 @@
+meta {
+  name: Persiapan Tambah rule R22
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/rules
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "code": "R22",
+    "career_code": "P01",
+    "expert_cf": 0.5,
+    "symptoms": [
+      "G01",
+      "G22"
+    ]
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  bru.setVar("idR22", res.getBody().id);
+}
+
+tests {
+  test("Rule R22 dibuat", function () {
+    expect(res.getBody().id).to.be.a("string").and.not.be.empty;
+    expect(res.getBody().code).to.equal("R22");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

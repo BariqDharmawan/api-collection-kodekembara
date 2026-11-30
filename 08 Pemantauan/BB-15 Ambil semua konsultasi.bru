@@ -1,0 +1,46 @@
+meta {
+  name: BB-15 Ambil semua konsultasi
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{APP_DOMAIN}}/v1/consultations
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Data tidak kosong", function () {
+    expect(res.getBody().data).to.be.an("array").that.is.not.empty;
+  });
+
+  test("Setiap butir punya consultation_id, created_at, results, dan user", function () {
+    // user bernilai null untuk konsultasi tamu, jadi yang diuji keberadaan propertinya
+    res.getBody().data.forEach((row) => {
+      expect(row).to.include.all.keys("consultation_id", "created_at", "results", "user");
+    });
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: GET /v1/consultations dengan {{adminToken}}.
+  - Hasil yang diharapkan: 200, data tidak kosong, setiap butir punya consultation_id, created_at, results, dan user.
+}

@@ -1,0 +1,39 @@
+meta {
+  name: BB-14 Hapus karir yang dipakai rule
+  type: http
+  seq: 1
+}
+
+delete {
+  url: {{APP_DOMAIN}}/v1/careers/{{idP01}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 409
+}
+
+tests {
+  test("Respons berisi pesan kesalahan", function () {
+    expect(res.getBody().message).to.be.a("string").and.not.be.empty;
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: DELETE /v1/careers/{{idP01}}.
+  - Hasil yang diharapkan: 409.
+}

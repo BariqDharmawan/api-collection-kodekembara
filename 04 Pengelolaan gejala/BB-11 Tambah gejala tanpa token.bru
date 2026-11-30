@@ -1,0 +1,44 @@
+meta {
+  name: BB-11 Tambah gejala tanpa token
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/symptoms
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "code": "G22",
+    "name": "Gejala uji",
+    "category": "skill",
+    "derived_only": false
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+tests {
+  test("Respons berisi pesan kesalahan", function () {
+    expect(res.getBody().message).to.be.a("string").and.not.be.empty;
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: POST /v1/symptoms tanpa token, body { code: "G22", name: "Gejala uji", category: "skill", derived_only: false }.
+  - Hasil yang diharapkan: 401.
+}

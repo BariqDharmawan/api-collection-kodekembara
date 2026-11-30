@@ -1,0 +1,39 @@
+meta {
+  name: BB-23 Hapus rule
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{APP_DOMAIN}}/v1/rules/{{idR22}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Respons berisi pesan", function () {
+    expect(res.getBody().message).to.be.a("string").and.not.be.empty;
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: DELETE /v1/rules/{{idR22}}. Jangan pernah menghapus R01 sampai R21.
+  - Hasil yang diharapkan: 200.
+}

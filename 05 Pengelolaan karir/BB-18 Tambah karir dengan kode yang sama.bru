@@ -1,0 +1,47 @@
+meta {
+  name: BB-18 Tambah karir dengan kode yang sama
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/careers
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "code": "P01",
+    "title": "Duplikat",
+    "description": "Uji"
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+tests {
+  test("Pesan: Kode karir sudah digunakan", function () {
+    expect(res.getBody().message).to.equal("Kode karir sudah digunakan");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: POST /v1/careers dengan { code: "P01", title: "Duplikat", description: "Uji" }.
+  - Hasil yang diharapkan: 422, "Kode karir sudah digunakan".
+}

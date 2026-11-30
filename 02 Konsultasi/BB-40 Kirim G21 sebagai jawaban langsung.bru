@@ -1,0 +1,46 @@
+meta {
+  name: BB-40 Kirim G21 sebagai jawaban langsung
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "answers": [
+      {
+        "symptom_code": "G21",
+        "user_cf": 1
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+tests {
+  test("Pesan: G21 hanya diturunkan dari riwayat pendidikan", function () {
+    expect(res.getBody().message).to.equal("G21 hanya diturunkan dari riwayat pendidikan");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: G21 dengan user_cf 1 di answers.
+  - Hasil yang diharapkan: 422, "G21 hanya diturunkan dari riwayat pendidikan".
+}

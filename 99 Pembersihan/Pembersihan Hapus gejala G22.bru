@@ -1,0 +1,28 @@
+meta {
+  name: Pembersihan Hapus gejala G22
+  type: http
+  seq: 2
+}
+
+delete {
+  url: {{APP_DOMAIN}}/v1/symptoms/{{idG22}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

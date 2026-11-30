@@ -1,0 +1,52 @@
+meta {
+  name: BB-34 Kirim kode riwayat tidak dikenal
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "answers": [
+      {
+        "symptom_code": "G11",
+        "user_cf": 0.8
+      }
+    ],
+    "educations": [
+      {
+        "education_code": "E99",
+        "status": "graduated"
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+tests {
+  test("Pesan: Kode riwayat pendidikan tidak dikenali", function () {
+    expect(res.getBody().message).to.equal("Kode riwayat pendidikan tidak dikenali");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: Jawaban G11 0.8, riwayat E99 graduated.
+  - Hasil yang diharapkan: 422, "Kode riwayat pendidikan tidak dikenali".
+}

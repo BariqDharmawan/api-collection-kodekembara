@@ -1,0 +1,48 @@
+meta {
+  name: BB-16 Ubah gejala
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{APP_DOMAIN}}/v1/symptoms/{{idG22}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "code": "G22",
+    "name": "Gejala uji diubah",
+    "category": "skill",
+    "derived_only": false
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Nama gejala berubah", function () {
+    expect(res.getBody().name).to.equal("Gejala uji diubah");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: PUT /v1/symptoms/{{idG22}}, body sama dengan BB-12 tetapi name = "Gejala uji diubah".
+  - Hasil yang diharapkan: 200, nama berubah.
+}
