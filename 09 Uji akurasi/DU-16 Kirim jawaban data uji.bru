@@ -1,0 +1,75 @@
+meta {
+  name: DU-16 Kirim jawaban data uji
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "answers": [
+      {
+        "symptom_code": "G09", // Menyukai pengelolaan server, Linux, dan jaringan
+        "user_cf": 0.8
+      },
+      {
+        "symptom_code": "G10", // Menguasai perancangan dan penggunaan API (REST)
+        "user_cf": 0.4
+      },
+      {
+        "symptom_code": "G11", // Menguasai CI/CD dan kontainerisasi (Docker)
+        "user_cf": 0.8
+      },
+      {
+        "symptom_code": "G12", // Menguasai layanan komputasi awan (AWS, Azure, atau GCP)
+        "user_cf": 0.6
+      },
+      {
+        "symptom_code": "G17", // Berpengalaman membangun API atau layanan sisi server
+        "user_cf": 0.4
+      },
+      {
+        "symptom_code": "G20", // Menempuh pendidikan, pelatihan, atau sertifikasi jaringan, sistem operasi, atau komputasi awan
+        "user_cf": 0.8
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+tests {
+  test("Peringkat 1 adalah DevOps Engineer (P05) dengan 74,86%", function () {
+    const result = res.getBody().results.find((row) => row.rank === 1);
+    expect(result.career_code).to.equal("P05"); // DevOps Engineer
+    expect(result.percentage).to.equal(74.86);
+  });
+
+  test("Peringkat 2 adalah Backend Developer (P02) dengan 36,00%", function () {
+    const result = res.getBody().results.find((row) => row.rank === 2);
+    expect(result.career_code).to.equal("P02"); // Backend Developer
+    expect(result.percentage).to.equal(36);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: data uji DU-16 pada Lampiran 5 dikirim ke POST /v1/consultations sebagai tamu, tanpa riwayat pendidikan. Jawaban: G09 0.8, G10 0.4, G11 0.8, G12 0.6, G17 0.4, G20 0.8.
+  - Hasil yang diharapkan (kolom Hasil sistem pada Lampiran 5 dan Tabel 4.13): 201, peringkat 1 P05 (DevOps Engineer) dengan percentage 74.86, peringkat 2 P02 (Backend Developer) dengan percentage 36.
+  - Karir menurut pakar (Lampiran 5): DevOps Engineer (pakar 1); Backend Developer (pakar 2). Kolom ini tidak diuji di sini, karena berasal dari wawancara pembobotan, bukan dari API.
+}

@@ -1,0 +1,71 @@
+meta {
+  name: DU-18 Kirim jawaban data uji
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "answers": [
+      {
+        "symptom_code": "G02", // Menguasai logika dan algoritma
+        "user_cf": 0.6
+      },
+      {
+        "symptom_code": "G09", // Menyukai pengelolaan server, Linux, dan jaringan
+        "user_cf": 0.6
+      },
+      {
+        "symptom_code": "G11", // Menguasai CI/CD dan kontainerisasi (Docker)
+        "user_cf": 0.8
+      },
+      {
+        "symptom_code": "G15", // Pernah menempuh mata kuliah atau pelatihan basis data dan pemrograman sisi server
+        "user_cf": 0.6
+      },
+      {
+        "symptom_code": "G20", // Menempuh pendidikan, pelatihan, atau sertifikasi jaringan, sistem operasi, atau komputasi awan
+        "user_cf": 0.6
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+tests {
+  test("Peringkat 1 adalah Backend Developer (P02) dengan 33,00%", function () {
+    const result = res.getBody().results.find((row) => row.rank === 1);
+    expect(result.career_code).to.equal("P02"); // Backend Developer
+    expect(result.percentage).to.equal(33);
+  });
+
+  test("Peringkat 2 adalah DevOps Engineer (P05) dengan 33,00%", function () {
+    const result = res.getBody().results.find((row) => row.rank === 2);
+    expect(result.career_code).to.equal("P05"); // DevOps Engineer
+    expect(result.percentage).to.equal(33);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: data uji DU-18 pada Lampiran 5 dikirim ke POST /v1/consultations sebagai tamu, tanpa riwayat pendidikan. Jawaban: G02 0.6, G09 0.6, G11 0.8, G15 0.6, G20 0.6.
+  - Hasil yang diharapkan (kolom Hasil sistem pada Lampiran 5 dan Tabel 4.13): 201, peringkat 1 P02 (Backend Developer) dengan percentage 33, peringkat 2 P05 (DevOps Engineer) dengan percentage 33.
+  - Karir menurut pakar (Lampiran 5): DevOps Engineer (pakar 1); Backend Developer (pakar 2). Kolom ini tidak diuji di sini, karena berasal dari wawancara pembobotan, bukan dari API.
+}

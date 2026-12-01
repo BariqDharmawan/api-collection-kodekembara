@@ -1,0 +1,79 @@
+meta {
+  name: DU-20 Kirim jawaban data uji
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "answers": [
+      {
+        "symptom_code": "G01", // Menyukai desain antarmuka
+        "user_cf": 0.6
+      },
+      {
+        "symptom_code": "G02", // Menguasai logika dan algoritma
+        "user_cf": 0.6
+      },
+      {
+        "symptom_code": "G04", // Menguasai basis data (SQL atau NoSQL)
+        "user_cf": 0.4
+      },
+      {
+        "symptom_code": "G05", // Menguasai HTML, CSS, dan JavaScript
+        "user_cf": 0.8
+      },
+      {
+        "symptom_code": "G10", // Menguasai perancangan dan penggunaan API (REST)
+        "user_cf": 0.4
+      },
+      {
+        "symptom_code": "G16", // Berpengalaman membangun antarmuka web
+        "user_cf": 0.6
+      },
+      {
+        "symptom_code": "G17", // Berpengalaman membangun API atau layanan sisi server
+        "user_cf": 0.4
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+tests {
+  test("Peringkat 1 adalah Frontend Developer (P01) dengan 68,10%", function () {
+    const result = res.getBody().results.find((row) => row.rank === 1);
+    expect(result.career_code).to.equal("P01"); // Frontend Developer
+    expect(result.percentage).to.equal(68.1);
+  });
+
+  test("Peringkat 2 adalah Backend Developer (P02) dengan 60,32%", function () {
+    const result = res.getBody().results.find((row) => row.rank === 2);
+    expect(result.career_code).to.equal("P02"); // Backend Developer
+    expect(result.percentage).to.equal(60.32);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: data uji DU-20 pada Lampiran 5 dikirim ke POST /v1/consultations sebagai tamu, tanpa riwayat pendidikan. Jawaban: G01 0.6, G02 0.6, G04 0.4, G05 0.8, G10 0.4, G16 0.6, G17 0.4.
+  - Hasil yang diharapkan (kolom Hasil sistem pada Lampiran 5 dan Tabel 4.13): 201, peringkat 1 P01 (Frontend Developer) dengan percentage 68.1, peringkat 2 P02 (Backend Developer) dengan percentage 60.32.
+  - Karir menurut pakar (Lampiran 5): Frontend Developer. Kolom ini tidak diuji di sini, karena berasal dari wawancara pembobotan, bukan dari API.
+}

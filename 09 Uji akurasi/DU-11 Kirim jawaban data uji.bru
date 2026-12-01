@@ -1,0 +1,71 @@
+meta {
+  name: DU-11 Kirim jawaban data uji
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "answers": [
+      {
+        "symptom_code": "G02", // Menguasai logika dan algoritma
+        "user_cf": 0.6
+      },
+      {
+        "symptom_code": "G06", // Menyukai pengembangan aplikasi mobile
+        "user_cf": 0.6
+      },
+      {
+        "symptom_code": "G13", // Menguasai pengembangan aplikasi Android atau iOS (Kotlin, Java, atau Swift)
+        "user_cf": 1
+      },
+      {
+        "symptom_code": "G15", // Pernah menempuh mata kuliah atau pelatihan basis data dan pemrograman sisi server
+        "user_cf": 0.4
+      },
+      {
+        "symptom_code": "G18", // Berpengalaman membangun aplikasi mobile
+        "user_cf": 1
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+tests {
+  test("Peringkat 1 adalah Mobile Developer (P03) dengan 95,70%", function () {
+    const result = res.getBody().results.find((row) => row.rank === 1);
+    expect(result.career_code).to.equal("P03"); // Mobile Developer
+    expect(result.percentage).to.equal(95.7);
+  });
+
+  test("Peringkat 2 adalah Backend Developer (P02) dengan 22,00%", function () {
+    const result = res.getBody().results.find((row) => row.rank === 2);
+    expect(result.career_code).to.equal("P02"); // Backend Developer
+    expect(result.percentage).to.equal(22);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: data uji DU-11 pada Lampiran 5 dikirim ke POST /v1/consultations sebagai tamu, tanpa riwayat pendidikan. Jawaban: G02 0.6, G06 0.6, G13 1, G15 0.4, G18 1.
+  - Hasil yang diharapkan (kolom Hasil sistem pada Lampiran 5 dan Tabel 4.13): 201, peringkat 1 P03 (Mobile Developer) dengan percentage 95.7, peringkat 2 P02 (Backend Developer) dengan percentage 22.
+  - Karir menurut pakar (Lampiran 5): Mobile Developer. Kolom ini tidak diuji di sini, karena berasal dari wawancara pembobotan, bukan dari API.
+}
