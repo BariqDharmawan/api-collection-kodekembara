@@ -92,7 +92,10 @@ tests {
 
   test("to_improve berisi G08 dan G16", function () {
     const result = res.getBody().results.find((row) => row.rank === 1);
-    expect(result.to_improve).to.have.members(["G08", "G16"]);
+    expect(result.to_improve.map((row) => row.symptom_code)).to.have.members(["G08", "G16"]);
+    result.to_improve.forEach((row) => {
+      expect(row.symptom_name).to.be.a("string").and.not.be.empty;
+    });
   });
 }
 
@@ -103,5 +106,5 @@ settings {
 
 docs {
   - Skenario: POST /v1/consultations dengan jawaban G01 0.8, G02 0.8, G04 0.6, G05 1, G08 0.6, G10 0.4, G15 1, G16 0.6, G17 0.2.
-  - Hasil yang diharapkan: 201, peringkat 1 P01 dengan percentage 83.41, peringkat 2 P02 dengan 71.53, setiap fired_rules punya code dan conditions, to_improve = G08 dan G16. consultation_id disimpan ke guestConsultationId.
+  - Hasil yang diharapkan: 201, peringkat 1 P01 dengan percentage 83.41, peringkat 2 P02 dengan 71.53, setiap fired_rules punya code dan conditions, to_improve = G08 dan G16 beserta namanya. consultation_id disimpan ke guestConsultationId.
 }
