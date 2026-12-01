@@ -1,0 +1,75 @@
+meta {
+  name: DU-15 Kirim jawaban data uji
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "answers": [
+      {
+        "symptom_code": "G01", // Menyukai desain antarmuka
+        "user_cf": 0.4
+      },
+      {
+        "symptom_code": "G03", // Teliti dalam menemukan kesalahan program
+        "user_cf": 0.8
+      },
+      {
+        "symptom_code": "G05", // Menguasai HTML, CSS, dan JavaScript
+        "user_cf": 0.8
+      },
+      {
+        "symptom_code": "G07", // Menyukai penyusunan skenario uji (test case) dan pendokumentasian bug
+        "user_cf": 0.6
+      },
+      {
+        "symptom_code": "G14", // Menguasai pengujian otomatis (Selenium, Cypress, atau Playwright)
+        "user_cf": 0.2
+      },
+      {
+        "symptom_code": "G16", // Berpengalaman membangun antarmuka web
+        "user_cf": 0.8
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+tests {
+  test("Peringkat 1 adalah Frontend Developer (P01) dengan 71,20%", function () {
+    const result = res.getBody().results.find((row) => row.rank === 1);
+    expect(result.career_code).to.equal("P01"); // Frontend Developer
+    expect(result.percentage).to.equal(71.2);
+  });
+
+  test("Peringkat 2 adalah QA Engineer (P04) dengan 62,74%", function () {
+    const result = res.getBody().results.find((row) => row.rank === 2);
+    expect(result.career_code).to.equal("P04"); // QA Engineer
+    expect(result.percentage).to.equal(62.74);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: data uji DU-15 pada Lampiran 5 dikirim ke POST /v1/consultations sebagai tamu, tanpa riwayat pendidikan. Jawaban: G01 0.4, G03 0.8, G05 0.8, G07 0.6, G14 0.2, G16 0.8.
+  - Hasil yang diharapkan (kolom Hasil sistem pada Lampiran 5 dan Tabel 4.13): 201, peringkat 1 P01 (Frontend Developer) dengan percentage 71.2, peringkat 2 P04 (QA Engineer) dengan percentage 62.74.
+  - Karir menurut pakar (Lampiran 5): Frontend Developer. Kolom ini tidak diuji di sini, karena berasal dari wawancara pembobotan, bukan dari API.
+}

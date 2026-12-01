@@ -1,0 +1,75 @@
+meta {
+  name: DU-07 Kirim jawaban data uji
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "answers": [
+      {
+        "symptom_code": "G02", // Menguasai logika dan algoritma
+        "user_cf": 0.6
+      },
+      {
+        "symptom_code": "G04", // Menguasai basis data (SQL atau NoSQL)
+        "user_cf": 0.6
+      },
+      {
+        "symptom_code": "G06", // Menyukai pengembangan aplikasi mobile
+        "user_cf": 0.8
+      },
+      {
+        "symptom_code": "G10", // Menguasai perancangan dan penggunaan API (REST)
+        "user_cf": 0.8
+      },
+      {
+        "symptom_code": "G13", // Menguasai pengembangan aplikasi Android atau iOS (Kotlin, Java, atau Swift)
+        "user_cf": 0.4
+      },
+      {
+        "symptom_code": "G17", // Berpengalaman membangun API atau layanan sisi server
+        "user_cf": 0.6
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+tests {
+  test("Peringkat 1 adalah Backend Developer (P02) dengan 80,22%", function () {
+    const result = res.getBody().results.find((row) => row.rank === 1);
+    expect(result.career_code).to.equal("P02"); // Backend Developer
+    expect(result.percentage).to.equal(80.22);
+  });
+
+  test("Peringkat 2 adalah Mobile Developer (P03) dengan 62,80%", function () {
+    const result = res.getBody().results.find((row) => row.rank === 2);
+    expect(result.career_code).to.equal("P03"); // Mobile Developer
+    expect(result.percentage).to.equal(62.8);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: data uji DU-07 pada Lampiran 5 dikirim ke POST /v1/consultations sebagai tamu, tanpa riwayat pendidikan. Jawaban: G02 0.6, G04 0.6, G06 0.8, G10 0.8, G13 0.4, G17 0.6.
+  - Hasil yang diharapkan (kolom Hasil sistem pada Lampiran 5 dan Tabel 4.13): 201, peringkat 1 P02 (Backend Developer) dengan percentage 80.22, peringkat 2 P03 (Mobile Developer) dengan percentage 62.8.
+  - Karir menurut pakar (Lampiran 5): Backend Developer. Kolom ini tidak diuji di sini, karena berasal dari wawancara pembobotan, bukan dari API.
+}
