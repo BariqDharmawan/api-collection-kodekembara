@@ -1,0 +1,5137 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "00 Persiapan/Persiapan Login admin.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/auth/login",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "66",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"email\": \"admin@kodekembara.com\",\n  \"password\": \"admin12345\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "136",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:01 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "type": "bearer",
+            "token": "MQ.WiDqrKvsxRLt3YupcRKix68gNdcv6kONzpOqJW2k5QGeCusPkNKcQ2YkyxiC",
+            "expires_at": "2026-12-03T02:31:01.714+07:00"
+          },
+          "url": "http://localhost/v1/auth/login",
+          "responseTime": 268,
+          "duration": 268,
+          "size": 136
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "y1UqoVduE7bP29DzfwSa9",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Token admin diterima",
+            "status": "pass",
+            "uid": "VUx16cFYJCn9uI-It_k11"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.501974209,
+        "name": "Persiapan Login admin",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/00 Persiapan/Persiapan Login admin",
+        "path": "00 Persiapan/Persiapan Login admin",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "00 Persiapan/Persiapan Simpan id G01.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3333/v1/symptoms",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "4631",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:01 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "data": [
+              {
+                "id": "8e9babcb-d3a9-4bb1-9e26-eb97bf374537",
+                "code": "G01",
+                "name": "Menyukai desain antarmuka",
+                "category": "interest",
+                "derived_only": false
+              },
+              {
+                "id": "0a516324-aa44-4081-9560-d1595968af2d",
+                "code": "G02",
+                "name": "Menguasai logika dan algoritma",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "c194b516-b34f-4b17-a561-d57870fb2efb",
+                "code": "G03",
+                "name": "Teliti dalam menemukan kesalahan program",
+                "category": "interest",
+                "derived_only": false
+              },
+              {
+                "id": "0320ed4a-5d07-4b98-9e72-e9d2945e96e0",
+                "code": "G04",
+                "name": "Menguasai basis data (SQL atau NoSQL)",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "e60bbf63-8429-48cd-82a3-0db39ef8ac63",
+                "code": "G05",
+                "name": "Menguasai HTML, CSS, dan JavaScript",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "38440cec-4952-42ca-8163-445f05e90d91",
+                "code": "G06",
+                "name": "Menyukai pengembangan aplikasi mobile",
+                "category": "interest",
+                "derived_only": false
+              },
+              {
+                "id": "395dfabb-d539-4f29-9b38-9034c66a12cd",
+                "code": "G07",
+                "name": "Menyukai penyusunan skenario uji (test case) dan pendokumentasian bug",
+                "category": "interest",
+                "derived_only": false
+              },
+              {
+                "id": "98234db7-a469-4da3-a8cc-e97665fd0013",
+                "code": "G08",
+                "name": "Menguasai framework antarmuka web (React, Angular, atau Vue)",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "97d7fe5a-f942-481f-81c8-cd19c174e5c1",
+                "code": "G09",
+                "name": "Menyukai pengelolaan server, Linux, dan jaringan",
+                "category": "interest",
+                "derived_only": false
+              },
+              {
+                "id": "40ee8ad8-5312-4bba-8462-8ea7cb410670",
+                "code": "G10",
+                "name": "Menguasai perancangan dan penggunaan API (REST)",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "3b9dcb77-daf5-4db7-a507-abe79e41c01e",
+                "code": "G11",
+                "name": "Menguasai CI/CD dan kontainerisasi (Docker)",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "13610d55-5ebd-47e2-8197-162079ac442f",
+                "code": "G12",
+                "name": "Menguasai layanan komputasi awan (AWS, Azure, atau GCP)",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "f80810b5-9bba-448c-87e7-a05c09bc0ab2",
+                "code": "G13",
+                "name": "Menguasai pengembangan aplikasi Android atau iOS (Kotlin, Java, atau Swift)",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "291d0724-3979-4fe6-a52b-a7c5292ee6b4",
+                "code": "G14",
+                "name": "Menguasai pengujian otomatis (Selenium, Cypress, atau Playwright)",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "fb173220-42df-44e4-89a0-1cb23fd44245",
+                "code": "G15",
+                "name": "Pernah menempuh mata kuliah atau pelatihan basis data dan pemrograman sisi server",
+                "category": "education",
+                "derived_only": false
+              },
+              {
+                "id": "1ab14ebd-62a5-42e4-be3b-4d7c74456243",
+                "code": "G16",
+                "name": "Berpengalaman membangun antarmuka web",
+                "category": "experience",
+                "derived_only": false
+              },
+              {
+                "id": "0ce2e2ba-ac60-4a6a-bfce-0f1e594a4fd3",
+                "code": "G17",
+                "name": "Berpengalaman membangun API atau layanan sisi server",
+                "category": "experience",
+                "derived_only": false
+              },
+              {
+                "id": "7771ef35-e16b-4ece-bb1a-a2b1ca349ae0",
+                "code": "G18",
+                "name": "Berpengalaman membangun aplikasi mobile",
+                "category": "experience",
+                "derived_only": false
+              },
+              {
+                "id": "bcceadfd-3fe5-4493-b35c-5b374bc01180",
+                "code": "G19",
+                "name": "Berpengalaman melakukan pengujian perangkat lunak (manual atau otomatis)",
+                "category": "experience",
+                "derived_only": false
+              },
+              {
+                "id": "f0fae46a-89c3-4e64-add4-660d881b1fe2",
+                "code": "G20",
+                "name": "Menempuh pendidikan, pelatihan, atau sertifikasi jaringan, sistem operasi, atau komputasi awan",
+                "category": "education",
+                "derived_only": false
+              },
+              {
+                "id": "4a477246-5d73-4321-851f-1154bdbddf4d",
+                "code": "G21",
+                "name": "Menempuh pendidikan formal di bidang perangkat lunak (SMK RPL, D3 SI, S1 SI, atau S1 Informatika)",
+                "category": "education",
+                "derived_only": true
+              }
+            ],
+            "answer_options": {
+              "interest": [
+                {
+                  "label": "Tidak sama sekali",
+                  "user_cf": 0
+                },
+                {
+                  "label": "Sangat kurang",
+                  "user_cf": 0.2
+                },
+                {
+                  "label": "Kurang",
+                  "user_cf": 0.4
+                },
+                {
+                  "label": "Cukup",
+                  "user_cf": 0.6
+                },
+                {
+                  "label": "Baik",
+                  "user_cf": 0.8
+                },
+                {
+                  "label": "Sangat baik",
+                  "user_cf": 1
+                }
+              ],
+              "skill": [
+                {
+                  "label": "Tidak sama sekali",
+                  "user_cf": 0
+                },
+                {
+                  "label": "Sangat kurang",
+                  "user_cf": 0.2
+                },
+                {
+                  "label": "Kurang",
+                  "user_cf": 0.4
+                },
+                {
+                  "label": "Cukup",
+                  "user_cf": 0.6
+                },
+                {
+                  "label": "Baik",
+                  "user_cf": 0.8
+                },
+                {
+                  "label": "Sangat baik",
+                  "user_cf": 1
+                }
+              ],
+              "experience": [
+                {
+                  "label": "Belum pernah",
+                  "user_cf": 0
+                },
+                {
+                  "label": "Kurang dari 3 bulan",
+                  "user_cf": 0.2
+                },
+                {
+                  "label": "3 sampai 5 bulan",
+                  "user_cf": 0.4
+                },
+                {
+                  "label": "6 sampai 11 bulan",
+                  "user_cf": 0.6
+                },
+                {
+                  "label": "12 sampai 23 bulan",
+                  "user_cf": 0.8
+                },
+                {
+                  "label": "24 bulan atau lebih",
+                  "user_cf": 1
+                }
+              ],
+              "education": [
+                {
+                  "label": "Tidak pernah",
+                  "user_cf": 0
+                },
+                {
+                  "label": "Pernah mengenal materinya",
+                  "user_cf": 0.2
+                },
+                {
+                  "label": "Belajar mandiri atau kursus daring tanpa sertifikat",
+                  "user_cf": 0.4
+                },
+                {
+                  "label": "Mata kuliah terkait lulus",
+                  "user_cf": 0.6
+                },
+                {
+                  "label": "Mata kuliah terkait lulus dengan nilai B atau lebih, atau pelatihan bersertifikat",
+                  "user_cf": 0.8
+                },
+                {
+                  "label": "Sertifikasi profesi di bidang tersebut",
+                  "user_cf": 1
+                }
+              ]
+            }
+          },
+          "url": "http://localhost/v1/symptoms",
+          "responseTime": 58,
+          "duration": 58,
+          "size": 4631
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "Cl-yucOtOefw_miwOR7wT",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "G01 ditemukan",
+            "status": "pass",
+            "uid": "2QeehEQbBpGN0vDJvckP3"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.192138375,
+        "name": "Persiapan Simpan id G01",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/00 Persiapan/Persiapan Simpan id G01",
+        "path": "00 Persiapan/Persiapan Simpan id G01",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "00 Persiapan/Persiapan Simpan id P01.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3333/v1/careers",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "739",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:02 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "data": [
+              {
+                "id": "620ef484-5d17-4054-8bf5-d76cf3ad74d6",
+                "code": "P01",
+                "title": "Frontend Developer",
+                "description": "Membangun antarmuka pengguna"
+              },
+              {
+                "id": "0d8d6389-8869-42c6-9978-499589de2bb7",
+                "code": "P02",
+                "title": "Backend Developer",
+                "description": "Membangun logika sisi server, basis data, dan API"
+              },
+              {
+                "id": "f777dfdf-d6a7-4b73-8fef-5c5d76056f74",
+                "code": "P03",
+                "title": "Mobile Developer",
+                "description": "Membangun aplikasi untuk Android dan iOS"
+              },
+              {
+                "id": "a4196407-0784-4a15-b473-321b5e154bd1",
+                "code": "P04",
+                "title": "QA Engineer",
+                "description": "Menyusun kasus uji, menguji, dan mendokumentasikan bug"
+              },
+              {
+                "id": "21c23e7b-9d0b-4d4a-a545-f9046a220e38",
+                "code": "P05",
+                "title": "DevOps Engineer",
+                "description": "Mengelola deployment, CI/CD, dan infrastruktur"
+              }
+            ]
+          },
+          "url": "http://localhost/v1/careers",
+          "responseTime": 97,
+          "duration": 97,
+          "size": 739
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "Z52mHBjh5SzqXlkRFk-5m",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "P01 ditemukan",
+            "status": "pass",
+            "uid": "dFcgcwMblVNfdtFePVv-Q"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.225113708,
+        "name": "Persiapan Simpan id P01",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/00 Persiapan/Persiapan Simpan id P01",
+        "path": "00 Persiapan/Persiapan Simpan id P01",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "00 Persiapan/Persiapan Simpan id R01.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3333/v1/rules",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "3133",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:02 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "data": [
+              {
+                "id": "f85020a2-fe10-4777-aa00-4b64de6a2148",
+                "code": "R01",
+                "career_code": "P01",
+                "career": "Frontend Developer",
+                "expert_cf": 0.8,
+                "symptoms": [
+                  "G01",
+                  "G05",
+                  "G08"
+                ]
+              },
+              {
+                "id": "3416d855-9dad-44c7-bdfd-f01b16ead85d",
+                "code": "R02",
+                "career_code": "P01",
+                "career": "Frontend Developer",
+                "expert_cf": 0.75,
+                "symptoms": [
+                  "G05",
+                  "G16"
+                ]
+              },
+              {
+                "id": "25633925-be3f-4598-ae1a-b61eb30906e3",
+                "code": "R03",
+                "career_code": "P01",
+                "career": "Frontend Developer",
+                "expert_cf": 0.7,
+                "symptoms": [
+                  "G01",
+                  "G16"
+                ]
+              },
+              {
+                "id": "6a38bf10-5b86-42d8-8cf8-b0f4ef5d45b4",
+                "code": "R04",
+                "career_code": "P02",
+                "career": "Backend Developer",
+                "expert_cf": 0.95,
+                "symptoms": [
+                  "G02",
+                  "G04",
+                  "G10"
+                ]
+              },
+              {
+                "id": "aaaabdca-4794-47f4-8495-3c968bd40e76",
+                "code": "R05",
+                "career_code": "P02",
+                "career": "Backend Developer",
+                "expert_cf": 0.9,
+                "symptoms": [
+                  "G10",
+                  "G17"
+                ]
+              },
+              {
+                "id": "17f8ffeb-3b5e-482b-ac17-6539c5d10af9",
+                "code": "R06",
+                "career_code": "P02",
+                "career": "Backend Developer",
+                "expert_cf": 0.55,
+                "symptoms": [
+                  "G02",
+                  "G15"
+                ]
+              },
+              {
+                "id": "9747d0fb-141e-4395-a93d-f5184c73c762",
+                "code": "R07",
+                "career_code": "P03",
+                "career": "Mobile Developer",
+                "expert_cf": 0.95,
+                "symptoms": [
+                  "G06",
+                  "G13"
+                ]
+              },
+              {
+                "id": "b6495ec9-63d2-4b8a-8c54-4d74e6f96f2f",
+                "code": "R08",
+                "career_code": "P03",
+                "career": "Mobile Developer",
+                "expert_cf": 0.9,
+                "symptoms": [
+                  "G13",
+                  "G18"
+                ]
+              },
+              {
+                "id": "6d19348d-cc63-4b9e-b07d-89c64656087e",
+                "code": "R09",
+                "career_code": "P03",
+                "career": "Mobile Developer",
+                "expert_cf": 0.5,
+                "symptoms": [
+                  "G06",
+                  "G10"
+                ]
+              },
+              {
+                "id": "cfa753b6-a429-42c2-9567-d7fb4c99404e",
+                "code": "R10",
+                "career_code": "P04",
+                "career": "QA Engineer",
+                "expert_cf": 0.9,
+                "symptoms": [
+                  "G03",
+                  "G07"
+                ]
+              },
+              {
+                "id": "8128add1-7acc-45dd-bb54-b98557b8bce7",
+                "code": "R11",
+                "career_code": "P04",
+                "career": "QA Engineer",
+                "expert_cf": 0.95,
+                "symptoms": [
+                  "G07",
+                  "G14"
+                ]
+              },
+              {
+                "id": "2c3eb672-8861-4907-b5bf-8e93df0a8376",
+                "code": "R12",
+                "career_code": "P04",
+                "career": "QA Engineer",
+                "expert_cf": 0.8,
+                "symptoms": [
+                  "G14",
+                  "G19"
+                ]
+              },
+              {
+                "id": "90fd86a0-67cf-40e0-bb35-da16b7f64f78",
+                "code": "R13",
+                "career_code": "P05",
+                "career": "DevOps Engineer",
+                "expert_cf": 0.55,
+                "symptoms": [
+                  "G09",
+                  "G11",
+                  "G12"
+                ]
+              },
+              {
+                "id": "6a816a73-f907-44cd-aa84-ead65d40800d",
+                "code": "R14",
+                "career_code": "P05",
+                "career": "DevOps Engineer",
+                "expert_cf": 0.55,
+                "symptoms": [
+                  "G11",
+                  "G20"
+                ]
+              },
+              {
+                "id": "eadb20f7-3c65-43b5-b735-2dd793cacbf8",
+                "code": "R15",
+                "career_code": "P05",
+                "career": "DevOps Engineer",
+                "expert_cf": 0.55,
+                "symptoms": [
+                  "G12",
+                  "G20"
+                ]
+              },
+              {
+                "id": "54325334-c625-4cdd-bf3a-81785c4b882e",
+                "code": "R16",
+                "career_code": "P01",
+                "career": "Frontend Developer",
+                "expert_cf": 0.45,
+                "symptoms": [
+                  "G05",
+                  "G21"
+                ]
+              },
+              {
+                "id": "0d8be9f3-9fcd-4468-ab08-8962b72c1523",
+                "code": "R17",
+                "career_code": "P02",
+                "career": "Backend Developer",
+                "expert_cf": 0.45,
+                "symptoms": [
+                  "G10",
+                  "G21"
+                ]
+              },
+              {
+                "id": "cf8d1c30-b92a-432b-808d-cc36528309b5",
+                "code": "R18",
+                "career_code": "P03",
+                "career": "Mobile Developer",
+                "expert_cf": 0.45,
+                "symptoms": [
+                  "G13",
+                  "G21"
+                ]
+              },
+              {
+                "id": "f384a18b-9068-4f4b-9de1-69ac554ff5c4",
+                "code": "R19",
+                "career_code": "P04",
+                "career": "QA Engineer",
+                "expert_cf": 0.45,
+                "symptoms": [
+                  "G14",
+                  "G21"
+                ]
+              },
+              {
+                "id": "ac097bd8-a880-4f9b-9721-dc2b35796451",
+                "code": "R20",
+                "career_code": "P04",
+                "career": "QA Engineer",
+                "expert_cf": 0.45,
+                "symptoms": [
+                  "G19",
+                  "G21"
+                ]
+              },
+              {
+                "id": "affe0696-55e4-4073-981c-6153c1b6c045",
+                "code": "R21",
+                "career_code": "P05",
+                "career": "DevOps Engineer",
+                "expert_cf": 0.45,
+                "symptoms": [
+                  "G11",
+                  "G21"
+                ]
+              }
+            ]
+          },
+          "url": "http://localhost/v1/rules",
+          "responseTime": 79,
+          "duration": 79,
+          "size": 3133
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "fk0J2e6E6LITrxqkR7y8E",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "R01 ditemukan",
+            "status": "pass",
+            "uid": "AUsvt6w0y-3H4QKbkSvZO"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.215083083,
+        "name": "Persiapan Simpan id R01",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/00 Persiapan/Persiapan Simpan id R01",
+        "path": "00 Persiapan/Persiapan Simpan id R01",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "00 Persiapan/Persiapan Simpan id E07.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3333/v1/educations",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "768",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:02 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "data": [
+              {
+                "id": "e733eb03-c876-4281-8450-b55b381f00d3",
+                "code": "E01",
+                "name": "SMA",
+                "allows_ongoing": false
+              },
+              {
+                "id": "fd86c93d-b941-4681-8664-d4fa24e314cb",
+                "code": "E02",
+                "name": "SMK jurusan lain",
+                "allows_ongoing": false
+              },
+              {
+                "id": "22161710-75df-4c13-98b3-98986e6bc156",
+                "code": "E03",
+                "name": "SMK Rekayasa Perangkat Lunak",
+                "allows_ongoing": false
+              },
+              {
+                "id": "66f93937-f667-41bd-9876-a73945263b27",
+                "code": "E04",
+                "name": "Kuliah jurusan lain",
+                "allows_ongoing": true
+              },
+              {
+                "id": "39f1d9ae-4bce-4e45-a992-655f66ba1205",
+                "code": "E05",
+                "name": "D3 Sistem Informasi",
+                "allows_ongoing": true
+              },
+              {
+                "id": "8be9a240-2b98-4b50-839e-bef0c14db270",
+                "code": "E06",
+                "name": "S1 Sistem Informasi",
+                "allows_ongoing": true
+              },
+              {
+                "id": "c511512a-f7f3-4f89-8bf9-536da88e3438",
+                "code": "E07",
+                "name": "S1 Informatika",
+                "allows_ongoing": true
+              }
+            ]
+          },
+          "url": "http://localhost/v1/educations",
+          "responseTime": 46,
+          "duration": 46,
+          "size": 768
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "KJZKl6PRxcPO1_oaj-gyy",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "E07 ditemukan",
+            "status": "pass",
+            "uid": "SaxXRjCoADukiQAxbFW8J"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.172555875,
+        "name": "Persiapan Simpan id E07",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/00 Persiapan/Persiapan Simpan id E07",
+        "path": "00 Persiapan/Persiapan Simpan id E07",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "01 Autentikasi/BB-24 Registrasi pengguna baru.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/auth/register",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "76",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"name\": \"Budi\",\n  \"email\": \"budi@mail.com\",\n  \"password\": \"rahasia123\"\n}"
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "content-length": "187",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:02 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "id": "e536449b-2051-463e-909b-3a9b9ab52853",
+            "name": "Budi",
+            "email": "budi@mail.com",
+            "role": "user",
+            "created_at": "2026-12-02T02:31:02.783+07:00",
+            "updated_at": "2026-12-02T02:31:02.783+07:00"
+          },
+          "url": "http://localhost/v1/auth/register",
+          "responseTime": 61,
+          "duration": 61,
+          "size": 187
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "jB8_YfidZy4iAMBXM2v_Q",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 201",
+            "rhsOperand": "201",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Role pengguna baru adalah user",
+            "status": "pass",
+            "uid": "suPFx4QKJcSOEVTkKQXdV"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.125997208,
+        "name": "BB-24 Registrasi pengguna baru",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/01 Autentikasi/BB-24 Registrasi pengguna baru",
+        "path": "01 Autentikasi/BB-24 Registrasi pengguna baru",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "01 Autentikasi/BB-25 Registrasi dengan email yang sama.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/auth/register",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "76",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"name\": \"Budi\",\n  \"email\": \"budi@mail.com\",\n  \"password\": \"rahasia123\"\n}"
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {
+            "content-length": "98",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:02 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "message": "Email sudah digunakan",
+            "errors": [
+              {
+                "field": "email",
+                "message": "Email sudah digunakan"
+              }
+            ]
+          },
+          "url": "http://localhost/v1/auth/register",
+          "responseTime": 11,
+          "duration": 11,
+          "size": 98
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "hmWG_b0FXf33P7aClIiFQ",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 422",
+            "rhsOperand": "422",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Pesan: Email sudah digunakan",
+            "status": "pass",
+            "uid": "vRKwdKBReBEh3P7ONbso_"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.078724583,
+        "name": "BB-25 Registrasi dengan email yang sama",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/01 Autentikasi/BB-25 Registrasi dengan email yang sama",
+        "path": "01 Autentikasi/BB-25 Registrasi dengan email yang sama",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "01 Autentikasi/BB-09 Login dengan kredensial benar.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/auth/login",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "58",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"email\": \"budi@mail.com\",\n  \"password\": \"rahasia123\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "136",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:02 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "type": "bearer",
+            "token": "Mg.x5hFEk1G0J5wwUW8NZbrD_q-u7XnWFKdszDug3UbHw332KkcjPsqAt9yX-cg",
+            "expires_at": "2026-12-03T02:31:02.965+07:00"
+          },
+          "url": "http://localhost/v1/auth/login",
+          "responseTime": 38,
+          "duration": 38,
+          "size": 136
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "VQ7w7g6uKvLvD0a1RwaCm",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Respons berisi token",
+            "status": "pass",
+            "uid": "jCSi_GlW_K8Ie2VqyY9bH"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.185737708,
+        "name": "BB-09 Login dengan kredensial benar",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/01 Autentikasi/BB-09 Login dengan kredensial benar",
+        "path": "01 Autentikasi/BB-09 Login dengan kredensial benar",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "01 Autentikasi/BB-10 Login dengan password salah.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/auth/login",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "58",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"email\": \"budi@mail.com\",\n  \"password\": \"salah12345\"\n}"
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {
+            "content-length": "41",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:03 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "message": "Email atau kata sandi salah"
+          },
+          "url": "http://localhost/v1/auth/login",
+          "responseTime": 41,
+          "duration": 41,
+          "size": 41
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "oecL_SUsua5i_C3smfUoR",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 401",
+            "rhsOperand": "401",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Respons berisi pesan kesalahan",
+            "status": "pass",
+            "uid": "Lty9r7zR_4nDKxXAIhVmN"
+          },
+          {
+            "description": "Respons tidak berisi token",
+            "status": "pass",
+            "uid": "71qaP83bOmSeS45EtJpe4"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.107445041,
+        "name": "BB-10 Login dengan password salah",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/01 Autentikasi/BB-10 Login dengan password salah",
+        "path": "01 Autentikasi/BB-10 Login dengan password salah",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "01 Autentikasi/Persiapan Registrasi Ani.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/auth/register",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "74",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"name\": \"Ani\",\n  \"email\": \"ani@mail.com\",\n  \"password\": \"rahasia123\"\n}"
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "content-length": "185",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:03 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "id": "3c316c89-887f-4b0e-92ec-1f52c4cd2f39",
+            "name": "Ani",
+            "email": "ani@mail.com",
+            "role": "user",
+            "created_at": "2026-12-02T02:31:03.260+07:00",
+            "updated_at": "2026-12-02T02:31:03.260+07:00"
+          },
+          "url": "http://localhost/v1/auth/register",
+          "responseTime": 39,
+          "duration": 39,
+          "size": 185
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "vO8kUeWvvj2i-oLk_yP0r",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 201",
+            "rhsOperand": "201",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.041533375,
+        "name": "Persiapan Registrasi Ani",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/01 Autentikasi/Persiapan Registrasi Ani",
+        "path": "01 Autentikasi/Persiapan Registrasi Ani",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "01 Autentikasi/Persiapan Login Ani.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/auth/login",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "57",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"email\": \"ani@mail.com\",\n  \"password\": \"rahasia123\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "136",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:03 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "type": "bearer",
+            "token": "Mw.vlGx9GWCb0v1lpyNueVT3N_95nkPcLKp3BxowoWtNTEcKXW1pWxED8mpJARk",
+            "expires_at": "2026-12-03T02:31:03.300+07:00"
+          },
+          "url": "http://localhost/v1/auth/login",
+          "responseTime": 37,
+          "duration": 37,
+          "size": 136
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "-G0nGsegru1bwdllUOobj",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Token Ani diterima",
+            "status": "pass",
+            "uid": "eCExLLHS6A7rc8Vxat8cr"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.169659584,
+        "name": "Persiapan Login Ani",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/01 Autentikasi/Persiapan Login Ani",
+        "path": "01 Autentikasi/Persiapan Login Ani",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 Konsultasi/BB-01 Ambil daftar gejala.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3333/v1/symptoms",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "4631",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:03 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "data": [
+              {
+                "id": "8e9babcb-d3a9-4bb1-9e26-eb97bf374537",
+                "code": "G01",
+                "name": "Menyukai desain antarmuka",
+                "category": "interest",
+                "derived_only": false
+              },
+              {
+                "id": "0a516324-aa44-4081-9560-d1595968af2d",
+                "code": "G02",
+                "name": "Menguasai logika dan algoritma",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "c194b516-b34f-4b17-a561-d57870fb2efb",
+                "code": "G03",
+                "name": "Teliti dalam menemukan kesalahan program",
+                "category": "interest",
+                "derived_only": false
+              },
+              {
+                "id": "0320ed4a-5d07-4b98-9e72-e9d2945e96e0",
+                "code": "G04",
+                "name": "Menguasai basis data (SQL atau NoSQL)",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "e60bbf63-8429-48cd-82a3-0db39ef8ac63",
+                "code": "G05",
+                "name": "Menguasai HTML, CSS, dan JavaScript",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "38440cec-4952-42ca-8163-445f05e90d91",
+                "code": "G06",
+                "name": "Menyukai pengembangan aplikasi mobile",
+                "category": "interest",
+                "derived_only": false
+              },
+              {
+                "id": "395dfabb-d539-4f29-9b38-9034c66a12cd",
+                "code": "G07",
+                "name": "Menyukai penyusunan skenario uji (test case) dan pendokumentasian bug",
+                "category": "interest",
+                "derived_only": false
+              },
+              {
+                "id": "98234db7-a469-4da3-a8cc-e97665fd0013",
+                "code": "G08",
+                "name": "Menguasai framework antarmuka web (React, Angular, atau Vue)",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "97d7fe5a-f942-481f-81c8-cd19c174e5c1",
+                "code": "G09",
+                "name": "Menyukai pengelolaan server, Linux, dan jaringan",
+                "category": "interest",
+                "derived_only": false
+              },
+              {
+                "id": "40ee8ad8-5312-4bba-8462-8ea7cb410670",
+                "code": "G10",
+                "name": "Menguasai perancangan dan penggunaan API (REST)",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "3b9dcb77-daf5-4db7-a507-abe79e41c01e",
+                "code": "G11",
+                "name": "Menguasai CI/CD dan kontainerisasi (Docker)",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "13610d55-5ebd-47e2-8197-162079ac442f",
+                "code": "G12",
+                "name": "Menguasai layanan komputasi awan (AWS, Azure, atau GCP)",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "f80810b5-9bba-448c-87e7-a05c09bc0ab2",
+                "code": "G13",
+                "name": "Menguasai pengembangan aplikasi Android atau iOS (Kotlin, Java, atau Swift)",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "291d0724-3979-4fe6-a52b-a7c5292ee6b4",
+                "code": "G14",
+                "name": "Menguasai pengujian otomatis (Selenium, Cypress, atau Playwright)",
+                "category": "skill",
+                "derived_only": false
+              },
+              {
+                "id": "fb173220-42df-44e4-89a0-1cb23fd44245",
+                "code": "G15",
+                "name": "Pernah menempuh mata kuliah atau pelatihan basis data dan pemrograman sisi server",
+                "category": "education",
+                "derived_only": false
+              },
+              {
+                "id": "1ab14ebd-62a5-42e4-be3b-4d7c74456243",
+                "code": "G16",
+                "name": "Berpengalaman membangun antarmuka web",
+                "category": "experience",
+                "derived_only": false
+              },
+              {
+                "id": "0ce2e2ba-ac60-4a6a-bfce-0f1e594a4fd3",
+                "code": "G17",
+                "name": "Berpengalaman membangun API atau layanan sisi server",
+                "category": "experience",
+                "derived_only": false
+              },
+              {
+                "id": "7771ef35-e16b-4ece-bb1a-a2b1ca349ae0",
+                "code": "G18",
+                "name": "Berpengalaman membangun aplikasi mobile",
+                "category": "experience",
+                "derived_only": false
+              },
+              {
+                "id": "bcceadfd-3fe5-4493-b35c-5b374bc01180",
+                "code": "G19",
+                "name": "Berpengalaman melakukan pengujian perangkat lunak (manual atau otomatis)",
+                "category": "experience",
+                "derived_only": false
+              },
+              {
+                "id": "f0fae46a-89c3-4e64-add4-660d881b1fe2",
+                "code": "G20",
+                "name": "Menempuh pendidikan, pelatihan, atau sertifikasi jaringan, sistem operasi, atau komputasi awan",
+                "category": "education",
+                "derived_only": false
+              },
+              {
+                "id": "4a477246-5d73-4321-851f-1154bdbddf4d",
+                "code": "G21",
+                "name": "Menempuh pendidikan formal di bidang perangkat lunak (SMK RPL, D3 SI, S1 SI, atau S1 Informatika)",
+                "category": "education",
+                "derived_only": true
+              }
+            ],
+            "answer_options": {
+              "interest": [
+                {
+                  "label": "Tidak sama sekali",
+                  "user_cf": 0
+                },
+                {
+                  "label": "Sangat kurang",
+                  "user_cf": 0.2
+                },
+                {
+                  "label": "Kurang",
+                  "user_cf": 0.4
+                },
+                {
+                  "label": "Cukup",
+                  "user_cf": 0.6
+                },
+                {
+                  "label": "Baik",
+                  "user_cf": 0.8
+                },
+                {
+                  "label": "Sangat baik",
+                  "user_cf": 1
+                }
+              ],
+              "skill": [
+                {
+                  "label": "Tidak sama sekali",
+                  "user_cf": 0
+                },
+                {
+                  "label": "Sangat kurang",
+                  "user_cf": 0.2
+                },
+                {
+                  "label": "Kurang",
+                  "user_cf": 0.4
+                },
+                {
+                  "label": "Cukup",
+                  "user_cf": 0.6
+                },
+                {
+                  "label": "Baik",
+                  "user_cf": 0.8
+                },
+                {
+                  "label": "Sangat baik",
+                  "user_cf": 1
+                }
+              ],
+              "experience": [
+                {
+                  "label": "Belum pernah",
+                  "user_cf": 0
+                },
+                {
+                  "label": "Kurang dari 3 bulan",
+                  "user_cf": 0.2
+                },
+                {
+                  "label": "3 sampai 5 bulan",
+                  "user_cf": 0.4
+                },
+                {
+                  "label": "6 sampai 11 bulan",
+                  "user_cf": 0.6
+                },
+                {
+                  "label": "12 sampai 23 bulan",
+                  "user_cf": 0.8
+                },
+                {
+                  "label": "24 bulan atau lebih",
+                  "user_cf": 1
+                }
+              ],
+              "education": [
+                {
+                  "label": "Tidak pernah",
+                  "user_cf": 0
+                },
+                {
+                  "label": "Pernah mengenal materinya",
+                  "user_cf": 0.2
+                },
+                {
+                  "label": "Belajar mandiri atau kursus daring tanpa sertifikat",
+                  "user_cf": 0.4
+                },
+                {
+                  "label": "Mata kuliah terkait lulus",
+                  "user_cf": 0.6
+                },
+                {
+                  "label": "Mata kuliah terkait lulus dengan nilai B atau lebih, atau pelatihan bersertifikat",
+                  "user_cf": 0.8
+                },
+                {
+                  "label": "Sertifikasi profesi di bidang tersebut",
+                  "user_cf": 1
+                }
+              ]
+            }
+          },
+          "url": "http://localhost/v1/symptoms",
+          "responseTime": 14,
+          "duration": 14,
+          "size": 4631
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "3YkAOQWAszMLJ3-Lxtpci",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Data berisi 21 butir",
+            "status": "pass",
+            "uid": "ubLAmgsrD-xvvcW61kMSw"
+          },
+          {
+            "description": "answer_options punya 4 kategori",
+            "status": "pass",
+            "uid": "henMcDIt4Z9qwQHnVAsyA"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.088279625,
+        "name": "BB-01 Ambil daftar gejala",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/02 Konsultasi/BB-01 Ambil daftar gejala",
+        "path": "02 Konsultasi/BB-01 Ambil daftar gejala",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 Konsultasi/BB-02 Kirim jawaban profil Tabel 3.9.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/consultations",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "584",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"answers\": [\n    {\n      \"symptom_code\": \"G01\",\n      \"user_cf\": 0.8\n    },\n    {\n      \"symptom_code\": \"G02\",\n      \"user_cf\": 0.8\n    },\n    {\n      \"symptom_code\": \"G04\",\n      \"user_cf\": 0.6\n    },\n    {\n      \"symptom_code\": \"G05\",\n      \"user_cf\": 1\n    },\n    {\n      \"symptom_code\": \"G08\",\n      \"user_cf\": 0.6\n    },\n    {\n      \"symptom_code\": \"G10\",\n      \"user_cf\": 0.4\n    },\n    {\n      \"symptom_code\": \"G15\",\n      \"user_cf\": 1\n    },\n    {\n      \"symptom_code\": \"G16\",\n      \"user_cf\": 0.6\n    },\n    {\n      \"symptom_code\": \"G17\",\n      \"user_cf\": 0.2\n    }\n  ]\n}"
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "content-length": "2758",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:03 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "consultation_id": "e5800b09-2210-457c-b1c2-1f3e8264d30c",
+            "results": [
+              {
+                "rank": 1,
+                "career_code": "P01",
+                "career": "Frontend Developer",
+                "combined_cf": 0.8341,
+                "percentage": 83.41,
+                "fired_rules": [
+                  {
+                    "code": "R01",
+                    "description": "JIKA Menyukai desain antarmuka DAN Menguasai HTML, CSS, dan JavaScript DAN Menguasai framework antarmuka web (React, Angular, atau Vue) MAKA Frontend Developer",
+                    "conditions": [
+                      {
+                        "code": "G01",
+                        "name": "Menyukai desain antarmuka"
+                      },
+                      {
+                        "code": "G05",
+                        "name": "Menguasai HTML, CSS, dan JavaScript"
+                      },
+                      {
+                        "code": "G08",
+                        "name": "Menguasai framework antarmuka web (React, Angular, atau Vue)"
+                      }
+                    ],
+                    "career": {
+                      "code": "P01",
+                      "title": "Frontend Developer"
+                    },
+                    "expert_cf": 0.8
+                  },
+                  {
+                    "code": "R02",
+                    "description": "JIKA Menguasai HTML, CSS, dan JavaScript DAN Berpengalaman membangun antarmuka web MAKA Frontend Developer",
+                    "conditions": [
+                      {
+                        "code": "G05",
+                        "name": "Menguasai HTML, CSS, dan JavaScript"
+                      },
+                      {
+                        "code": "G16",
+                        "name": "Berpengalaman membangun antarmuka web"
+                      }
+                    ],
+                    "career": {
+                      "code": "P01",
+                      "title": "Frontend Developer"
+                    },
+                    "expert_cf": 0.75
+                  },
+                  {
+                    "code": "R03",
+                    "description": "JIKA Menyukai desain antarmuka DAN Berpengalaman membangun antarmuka web MAKA Frontend Developer",
+                    "conditions": [
+                      {
+                        "code": "G01",
+                        "name": "Menyukai desain antarmuka"
+                      },
+                      {
+                        "code": "G16",
+                        "name": "Berpengalaman membangun antarmuka web"
+                      }
+                    ],
+                    "career": {
+                      "code": "P01",
+                      "title": "Frontend Developer"
+                    },
+                    "expert_cf": 0.7
+                  }
+                ],
+                "to_improve": [
+                  "G08",
+                  "G16"
+                ]
+              },
+              {
+                "rank": 2,
+                "career_code": "P02",
+                "career": "Backend Developer",
+                "combined_cf": 0.7153,
+                "percentage": 71.53,
+                "fired_rules": [
+                  {
+                    "code": "R04",
+                    "description": "JIKA Menguasai logika dan algoritma DAN Menguasai basis data (SQL atau NoSQL) DAN Menguasai perancangan dan penggunaan API (REST) MAKA Backend Developer",
+                    "conditions": [
+                      {
+                        "code": "G02",
+                        "name": "Menguasai logika dan algoritma"
+                      },
+                      {
+                        "code": "G04",
+                        "name": "Menguasai basis data (SQL atau NoSQL)"
+                      },
+                      {
+                        "code": "G10",
+                        "name": "Menguasai perancangan dan penggunaan API (REST)"
+                      }
+                    ],
+                    "career": {
+                      "code": "P02",
+                      "title": "Backend Developer"
+                    },
+                    "expert_cf": 0.95
+                  },
+                  {
+                    "code": "R05",
+                    "description": "JIKA Menguasai perancangan dan penggunaan API (REST) DAN Berpengalaman membangun API atau layanan sisi server MAKA Backend Developer",
+                    "conditions": [
+                      {
+                        "code": "G10",
+                        "name": "Menguasai perancangan dan penggunaan API (REST)"
+                      },
+                      {
+                        "code": "G17",
+                        "name": "Berpengalaman membangun API atau layanan sisi server"
+                      }
+                    ],
+                    "career": {
+                      "code": "P02",
+                      "title": "Backend Developer"
+                    },
+                    "expert_cf": 0.9
+                  },
+                  {
+                    "code": "R06",
+                    "description": "JIKA Menguasai logika dan algoritma DAN Pernah menempuh mata kuliah atau pelatihan basis data dan pemrograman sisi server MAKA Backend Developer",
+                    "conditions": [
+                      {
+                        "code": "G02",
+                        "name": "Menguasai logika dan algoritma"
+                      },
+                      {
+                        "code": "G15",
+                        "name": "Pernah menempuh mata kuliah atau pelatihan basis data dan pemrograman sisi server"
+                      }
+                    ],
+                    "career": {
+                      "code": "P02",
+                      "title": "Backend Developer"
+                    },
+                    "expert_cf": 0.55
+                  }
+                ]
+              }
+            ],
+            "message": null
+          },
+          "url": "http://localhost/v1/consultations",
+          "responseTime": 95,
+          "duration": 95,
+          "size": 2758
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "hPQgapMPDC474E7yn1A6b",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 201",
+            "rhsOperand": "201",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Peringkat 1 adalah P01 dengan 83,41%",
+            "status": "pass",
+            "uid": "OMtbEjGzgjWao9yukYCmD"
+          },
+          {
+            "description": "Peringkat 2 adalah P02 dengan 71,53%",
+            "status": "pass",
+            "uid": "Ve-t5wo1Ltr6qv1nPbxG2"
+          },
+          {
+            "description": "Setiap fired_rules punya code dan conditions",
+            "status": "pass",
+            "uid": "jATgQMzXFaPc3OGAuQTyR"
+          },
+          {
+            "description": "to_improve berisi G08 dan G16",
+            "status": "pass",
+            "uid": "iGPFDFIGZELlnn6VfMcPl"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.227682875,
+        "name": "BB-02 Kirim jawaban profil Tabel 3.9",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/02 Konsultasi/BB-02 Kirim jawaban profil Tabel 3.9",
+        "path": "02 Konsultasi/BB-02 Kirim jawaban profil Tabel 3.9",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 Konsultasi/BB-03 Kirim jawaban kosong.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/consultations",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "19",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"answers\": []\n}"
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {
+            "content-length": "64",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:03 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "errors": [
+              {
+                "field": "answers",
+                "message": "Jawaban wajib diisi"
+              }
+            ]
+          },
+          "url": "http://localhost/v1/consultations",
+          "responseTime": 7,
+          "duration": 7,
+          "size": 64
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "x4N3FCtNHM8TQAJaXk2ea",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 422",
+            "rhsOperand": "422",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Pesan: Jawaban wajib diisi",
+            "status": "pass",
+            "uid": "Ce1tcbf3uxQyvys43IHTc"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.070182333,
+        "name": "BB-03 Kirim jawaban kosong",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/02 Konsultasi/BB-03 Kirim jawaban kosong",
+        "path": "02 Konsultasi/BB-03 Kirim jawaban kosong",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 Konsultasi/BB-04 Kirim kode gejala tidak dikenal.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/consultations",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "84",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"answers\": [\n    {\n      \"symptom_code\": \"G99\",\n      \"user_cf\": 0.8\n    }\n  ]\n}"
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {
+            "content-length": "86",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:03 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "errors": [
+              {
+                "field": "answers.0.symptom_code",
+                "message": "Kode gejala tidak dikenali"
+              }
+            ]
+          },
+          "url": "http://localhost/v1/consultations",
+          "responseTime": 5,
+          "duration": 5,
+          "size": 86
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "KyPvknLVT4MX5J5FwHL-m",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 422",
+            "rhsOperand": "422",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Pesan: Kode gejala tidak dikenali",
+            "status": "pass",
+            "uid": "uP43SnnL0-5LPiml5eb6x"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.069327583,
+        "name": "BB-04 Kirim kode gejala tidak dikenal",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/02 Konsultasi/BB-04 Kirim kode gejala tidak dikenal",
+        "path": "02 Konsultasi/BB-04 Kirim kode gejala tidak dikenal",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 Konsultasi/BB-05 Kirim nilai CF di luar rentang.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/consultations",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "84",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"answers\": [\n    {\n      \"symptom_code\": \"G01\",\n      \"user_cf\": 1.5\n    }\n  ]\n}"
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {
+            "content-length": "75",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:03 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "errors": [
+              {
+                "field": "answers.0.user_cf",
+                "message": "Nilai CF tidak valid"
+              }
+            ]
+          },
+          "url": "http://localhost/v1/consultations",
+          "responseTime": 6,
+          "duration": 6,
+          "size": 75
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "53yvx_FmKcHnpQoAWVs4b",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 422",
+            "rhsOperand": "422",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Pesan: Nilai CF tidak valid",
+            "status": "pass",
+            "uid": "oFWNDzaLA4L2oaGPm_RzR"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.069077375,
+        "name": "BB-05 Kirim nilai CF di luar rentang",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/02 Konsultasi/BB-05 Kirim nilai CF di luar rentang",
+        "path": "02 Konsultasi/BB-05 Kirim nilai CF di luar rentang",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 Konsultasi/BB-06 Kirim jawaban tanpa rule terpenuhi.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/consultations",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "84",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"answers\": [\n    {\n      \"symptom_code\": \"G01\",\n      \"user_cf\": 0.6\n    }\n  ]\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "138",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:03 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "consultation_id": "dbc09204-f2e7-4329-8485-1306350bc42c",
+            "results": [],
+            "message": "Jawaban belum cukup untuk memberikan rekomendasi karir"
+          },
+          "url": "http://localhost/v1/consultations",
+          "responseTime": 14,
+          "duration": 14,
+          "size": 138
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "J1CnLlq65ho2u9y6zUXGA",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "results kosong",
+            "status": "pass",
+            "uid": "yL2FQCsMknubWVEt-TTou"
+          },
+          {
+            "description": "message tidak kosong",
+            "status": "pass",
+            "uid": "Xstp9Le2CcNiHHRXhMEPL"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.080722833,
+        "name": "BB-06 Kirim jawaban tanpa rule terpenuhi",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/02 Konsultasi/BB-06 Kirim jawaban tanpa rule terpenuhi",
+        "path": "02 Konsultasi/BB-06 Kirim jawaban tanpa rule terpenuhi",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 Konsultasi/BB-07 Ambil hasil konsultasi.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3333/v1/consultations/e5800b09-2210-457c-b1c2-1f3e8264d30c",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "3129",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "consultation_id": "e5800b09-2210-457c-b1c2-1f3e8264d30c",
+            "results": [
+              {
+                "rank": 1,
+                "career_code": "P01",
+                "career": "Frontend Developer",
+                "combined_cf": 0.8341,
+                "percentage": 83.41,
+                "fired_rules": [
+                  {
+                    "code": "R01",
+                    "career": {
+                      "code": "P01",
+                      "title": "Frontend Developer"
+                    },
+                    "expert_cf": 0.8,
+                    "conditions": [
+                      {
+                        "code": "G01",
+                        "name": "Menyukai desain antarmuka"
+                      },
+                      {
+                        "code": "G05",
+                        "name": "Menguasai HTML, CSS, dan JavaScript"
+                      },
+                      {
+                        "code": "G08",
+                        "name": "Menguasai framework antarmuka web (React, Angular, atau Vue)"
+                      }
+                    ],
+                    "description": "JIKA Menyukai desain antarmuka DAN Menguasai HTML, CSS, dan JavaScript DAN Menguasai framework antarmuka web (React, Angular, atau Vue) MAKA Frontend Developer"
+                  },
+                  {
+                    "code": "R02",
+                    "career": {
+                      "code": "P01",
+                      "title": "Frontend Developer"
+                    },
+                    "expert_cf": 0.75,
+                    "conditions": [
+                      {
+                        "code": "G05",
+                        "name": "Menguasai HTML, CSS, dan JavaScript"
+                      },
+                      {
+                        "code": "G16",
+                        "name": "Berpengalaman membangun antarmuka web"
+                      }
+                    ],
+                    "description": "JIKA Menguasai HTML, CSS, dan JavaScript DAN Berpengalaman membangun antarmuka web MAKA Frontend Developer"
+                  },
+                  {
+                    "code": "R03",
+                    "career": {
+                      "code": "P01",
+                      "title": "Frontend Developer"
+                    },
+                    "expert_cf": 0.7,
+                    "conditions": [
+                      {
+                        "code": "G01",
+                        "name": "Menyukai desain antarmuka"
+                      },
+                      {
+                        "code": "G16",
+                        "name": "Berpengalaman membangun antarmuka web"
+                      }
+                    ],
+                    "description": "JIKA Menyukai desain antarmuka DAN Berpengalaman membangun antarmuka web MAKA Frontend Developer"
+                  }
+                ],
+                "to_improve": [
+                  "G08",
+                  "G16"
+                ]
+              },
+              {
+                "rank": 2,
+                "career_code": "P02",
+                "career": "Backend Developer",
+                "combined_cf": 0.7153,
+                "percentage": 71.53,
+                "fired_rules": [
+                  {
+                    "code": "R04",
+                    "career": {
+                      "code": "P02",
+                      "title": "Backend Developer"
+                    },
+                    "expert_cf": 0.95,
+                    "conditions": [
+                      {
+                        "code": "G02",
+                        "name": "Menguasai logika dan algoritma"
+                      },
+                      {
+                        "code": "G04",
+                        "name": "Menguasai basis data (SQL atau NoSQL)"
+                      },
+                      {
+                        "code": "G10",
+                        "name": "Menguasai perancangan dan penggunaan API (REST)"
+                      }
+                    ],
+                    "description": "JIKA Menguasai logika dan algoritma DAN Menguasai basis data (SQL atau NoSQL) DAN Menguasai perancangan dan penggunaan API (REST) MAKA Backend Developer"
+                  },
+                  {
+                    "code": "R05",
+                    "career": {
+                      "code": "P02",
+                      "title": "Backend Developer"
+                    },
+                    "expert_cf": 0.9,
+                    "conditions": [
+                      {
+                        "code": "G10",
+                        "name": "Menguasai perancangan dan penggunaan API (REST)"
+                      },
+                      {
+                        "code": "G17",
+                        "name": "Berpengalaman membangun API atau layanan sisi server"
+                      }
+                    ],
+                    "description": "JIKA Menguasai perancangan dan penggunaan API (REST) DAN Berpengalaman membangun API atau layanan sisi server MAKA Backend Developer"
+                  },
+                  {
+                    "code": "R06",
+                    "career": {
+                      "code": "P02",
+                      "title": "Backend Developer"
+                    },
+                    "expert_cf": 0.55,
+                    "conditions": [
+                      {
+                        "code": "G02",
+                        "name": "Menguasai logika dan algoritma"
+                      },
+                      {
+                        "code": "G15",
+                        "name": "Pernah menempuh mata kuliah atau pelatihan basis data dan pemrograman sisi server"
+                      }
+                    ],
+                    "description": "JIKA Menguasai logika dan algoritma DAN Pernah menempuh mata kuliah atau pelatihan basis data dan pemrograman sisi server MAKA Backend Developer"
+                  }
+                ]
+              }
+            ],
+            "message": null,
+            "answers": [
+              {
+                "symptom_code": "G01",
+                "user_cf": 0.8
+              },
+              {
+                "symptom_code": "G02",
+                "user_cf": 0.8
+              },
+              {
+                "symptom_code": "G04",
+                "user_cf": 0.6
+              },
+              {
+                "symptom_code": "G05",
+                "user_cf": 1
+              },
+              {
+                "symptom_code": "G08",
+                "user_cf": 0.6
+              },
+              {
+                "symptom_code": "G10",
+                "user_cf": 0.4
+              },
+              {
+                "symptom_code": "G15",
+                "user_cf": 1
+              },
+              {
+                "symptom_code": "G16",
+                "user_cf": 0.6
+              },
+              {
+                "symptom_code": "G17",
+                "user_cf": 0.2
+              }
+            ],
+            "educations": [],
+            "saved": false
+          },
+          "url": "http://localhost/v1/consultations/e5800b09-2210-457c-b1c2-1f3e8264d30c",
+          "responseTime": 8,
+          "duration": 8,
+          "size": 3129
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "zpoBg935THuNh2sJQhug3",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Persentase sama dengan BB-02",
+            "status": "pass",
+            "uid": "Pje-8zZU7aOu5jOIkXJ8H"
+          },
+          {
+            "description": "answers berisi 9 butir",
+            "status": "pass",
+            "uid": "wZhqsx6QIqsWk4XE2z0nB"
+          },
+          {
+            "description": "saved bernilai false",
+            "status": "pass",
+            "uid": "gB_IsmFSbd0IZdDxXvHZN"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.072976916,
+        "name": "BB-07 Ambil hasil konsultasi",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/02 Konsultasi/BB-07 Ambil hasil konsultasi",
+        "path": "02 Konsultasi/BB-07 Ambil hasil konsultasi",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 Konsultasi/BB-08 Ambil konsultasi yang tidak ada.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3333/v1/consultations/00000000-0000-0000-0000-000000000000",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {
+            "content-length": "34",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "message": "Data tidak ditemukan"
+          },
+          "url": "http://localhost/v1/consultations/00000000-0000-0000-0000-000000000000",
+          "responseTime": 5,
+          "duration": 5,
+          "size": 34
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "uEbM60bi0-S4d4v1cUWek",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 404",
+            "rhsOperand": "404",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Respons berisi pesan kesalahan",
+            "status": "pass",
+            "uid": "PWxvZ6uYNbYpsD_20og9o"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.070297292,
+        "name": "BB-08 Ambil konsultasi yang tidak ada",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/02 Konsultasi/BB-08 Ambil konsultasi yang tidak ada",
+        "path": "02 Konsultasi/BB-08 Ambil konsultasi yang tidak ada",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 Konsultasi/BB-31 Kirim konsultasi sebagai pengguna login.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/consultations",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "147",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"answers\": [\n    {\n      \"symptom_code\": \"G11\",\n      \"user_cf\": 0.8\n    },\n    {\n      \"symptom_code\": \"G20\",\n      \"user_cf\": 0.8\n    }\n  ]\n}"
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "content-length": "679",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "consultation_id": "213562fb-8472-4429-afbe-8d28331245eb",
+            "results": [
+              {
+                "rank": 1,
+                "career_code": "P05",
+                "career": "DevOps Engineer",
+                "combined_cf": 0.44,
+                "percentage": 44,
+                "fired_rules": [
+                  {
+                    "code": "R14",
+                    "description": "JIKA Menguasai CI/CD dan kontainerisasi (Docker) DAN Menempuh pendidikan, pelatihan, atau sertifikasi jaringan, sistem operasi, atau komputasi awan MAKA DevOps Engineer",
+                    "conditions": [
+                      {
+                        "code": "G11",
+                        "name": "Menguasai CI/CD dan kontainerisasi (Docker)"
+                      },
+                      {
+                        "code": "G20",
+                        "name": "Menempuh pendidikan, pelatihan, atau sertifikasi jaringan, sistem operasi, atau komputasi awan"
+                      }
+                    ],
+                    "career": {
+                      "code": "P05",
+                      "title": "DevOps Engineer"
+                    },
+                    "expert_cf": 0.55
+                  }
+                ],
+                "to_improve": []
+              }
+            ],
+            "message": null
+          },
+          "url": "http://localhost/v1/consultations",
+          "responseTime": 15,
+          "duration": 15,
+          "size": 679
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "c_AhaBWkGCQzbOPttIytf",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 201",
+            "rhsOperand": "201",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Respons berisi consultation_id",
+            "status": "pass",
+            "uid": "J4fBHjxVIvjTaQPSI8mjc"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.137080208,
+        "name": "BB-31 Kirim konsultasi sebagai pengguna login",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/02 Konsultasi/BB-31 Kirim konsultasi sebagai pengguna login",
+        "path": "02 Konsultasi/BB-31 Kirim konsultasi sebagai pengguna login",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 Konsultasi/BB-32 Cek konsultasi pengguna login tersimpan.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3333/v1/consultations/213562fb-8472-4429-afbe-8d28331245eb",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "794",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "consultation_id": "213562fb-8472-4429-afbe-8d28331245eb",
+            "results": [
+              {
+                "rank": 1,
+                "career_code": "P05",
+                "career": "DevOps Engineer",
+                "combined_cf": 0.44,
+                "percentage": 44,
+                "fired_rules": [
+                  {
+                    "code": "R14",
+                    "career": {
+                      "code": "P05",
+                      "title": "DevOps Engineer"
+                    },
+                    "expert_cf": 0.55,
+                    "conditions": [
+                      {
+                        "code": "G11",
+                        "name": "Menguasai CI/CD dan kontainerisasi (Docker)"
+                      },
+                      {
+                        "code": "G20",
+                        "name": "Menempuh pendidikan, pelatihan, atau sertifikasi jaringan, sistem operasi, atau komputasi awan"
+                      }
+                    ],
+                    "description": "JIKA Menguasai CI/CD dan kontainerisasi (Docker) DAN Menempuh pendidikan, pelatihan, atau sertifikasi jaringan, sistem operasi, atau komputasi awan MAKA DevOps Engineer"
+                  }
+                ],
+                "to_improve": []
+              }
+            ],
+            "message": null,
+            "answers": [
+              {
+                "symptom_code": "G11",
+                "user_cf": 0.8
+              },
+              {
+                "symptom_code": "G20",
+                "user_cf": 0.8
+              }
+            ],
+            "educations": [],
+            "saved": true
+          },
+          "url": "http://localhost/v1/consultations/213562fb-8472-4429-afbe-8d28331245eb",
+          "responseTime": 4,
+          "duration": 4,
+          "size": 794
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "chWeH15w6M9QfbHMJQpwp",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "saved bernilai true",
+            "status": "pass",
+            "uid": "8nyWfKVTPhLHIheZt_E7u"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.131901833,
+        "name": "BB-32 Cek konsultasi pengguna login tersimpan",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/02 Konsultasi/BB-32 Cek konsultasi pengguna login tersimpan",
+        "path": "02 Konsultasi/BB-32 Cek konsultasi pengguna login tersimpan",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 Konsultasi/BB-33 Kirim status ongoing yang tidak berlaku.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/consultations",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "176",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"answers\": [\n    {\n      \"symptom_code\": \"G11\",\n      \"user_cf\": 0.8\n    }\n  ],\n  \"educations\": [\n    {\n      \"education_code\": \"E01\",\n      \"status\": \"ongoing\"\n    }\n  ]\n}"
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {
+            "content-length": "117",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "errors": [
+              {
+                "field": "educations.0.status",
+                "message": "Status sedang ditempuh tidak berlaku untuk riwayat SMA (E01)"
+              }
+            ]
+          },
+          "url": "http://localhost/v1/consultations",
+          "responseTime": 6,
+          "duration": 6,
+          "size": 117
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "inn83-KUyHSYMKpQGSnoE",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 422",
+            "rhsOperand": "422",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Pesan: Status sedang ditempuh tidak berlaku untuk riwayat SMA (E01)",
+            "status": "pass",
+            "uid": "1qzXtnHANlhkDLe4688u-"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.069273125,
+        "name": "BB-33 Kirim status ongoing yang tidak berlaku",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/02 Konsultasi/BB-33 Kirim status ongoing yang tidak berlaku",
+        "path": "02 Konsultasi/BB-33 Kirim status ongoing yang tidak berlaku",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 Konsultasi/BB-34 Kirim kode riwayat tidak dikenal.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/consultations",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "178",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"answers\": [\n    {\n      \"symptom_code\": \"G11\",\n      \"user_cf\": 0.8\n    }\n  ],\n  \"educations\": [\n    {\n      \"education_code\": \"E99\",\n      \"status\": \"graduated\"\n    }\n  ]\n}"
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {
+            "content-length": "103",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "errors": [
+              {
+                "field": "educations.0.education_code",
+                "message": "Kode riwayat pendidikan tidak dikenali"
+              }
+            ]
+          },
+          "url": "http://localhost/v1/consultations",
+          "responseTime": 5,
+          "duration": 5,
+          "size": 103
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "Wdr0MKUKFQLrwSXxlr587",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 422",
+            "rhsOperand": "422",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Pesan: Kode riwayat pendidikan tidak dikenali",
+            "status": "pass",
+            "uid": "pGmiNcI0BmT4TfRNhbymd"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.066923208,
+        "name": "BB-34 Kirim kode riwayat tidak dikenal",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/02 Konsultasi/BB-34 Kirim kode riwayat tidak dikenal",
+        "path": "02 Konsultasi/BB-34 Kirim kode riwayat tidak dikenal",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 Konsultasi/BB-35 Kirim jawaban dengan riwayat S1 Informatika.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/consultations",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "178",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"answers\": [\n    {\n      \"symptom_code\": \"G11\",\n      \"user_cf\": 0.8\n    }\n  ],\n  \"educations\": [\n    {\n      \"education_code\": \"E07\",\n      \"status\": \"graduated\"\n    }\n  ]\n}"
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "content-length": "1164",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "consultation_id": "27ea1478-1ae0-42b9-a4a4-67f743dd09ce",
+            "results": [
+              {
+                "rank": 1,
+                "career_code": "P05",
+                "career": "DevOps Engineer",
+                "combined_cf": 0.5712,
+                "percentage": 57.12,
+                "fired_rules": [
+                  {
+                    "code": "R14",
+                    "description": "JIKA Menguasai CI/CD dan kontainerisasi (Docker) DAN Menempuh pendidikan, pelatihan, atau sertifikasi jaringan, sistem operasi, atau komputasi awan MAKA DevOps Engineer",
+                    "conditions": [
+                      {
+                        "code": "G11",
+                        "name": "Menguasai CI/CD dan kontainerisasi (Docker)"
+                      },
+                      {
+                        "code": "G20",
+                        "name": "Menempuh pendidikan, pelatihan, atau sertifikasi jaringan, sistem operasi, atau komputasi awan"
+                      }
+                    ],
+                    "career": {
+                      "code": "P05",
+                      "title": "DevOps Engineer"
+                    },
+                    "expert_cf": 0.55
+                  },
+                  {
+                    "code": "R21",
+                    "description": "JIKA Menguasai CI/CD dan kontainerisasi (Docker) DAN Menempuh pendidikan formal di bidang perangkat lunak (SMK RPL, D3 SI, S1 SI, atau S1 Informatika) MAKA DevOps Engineer",
+                    "conditions": [
+                      {
+                        "code": "G11",
+                        "name": "Menguasai CI/CD dan kontainerisasi (Docker)"
+                      },
+                      {
+                        "code": "G21",
+                        "name": "Menempuh pendidikan formal di bidang perangkat lunak (SMK RPL, D3 SI, S1 SI, atau S1 Informatika)"
+                      }
+                    ],
+                    "career": {
+                      "code": "P05",
+                      "title": "DevOps Engineer"
+                    },
+                    "expert_cf": 0.45
+                  }
+                ],
+                "to_improve": [
+                  "G20"
+                ]
+              }
+            ],
+            "message": null
+          },
+          "url": "http://localhost/v1/consultations",
+          "responseTime": 18,
+          "duration": 18,
+          "size": 1164
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "R8KoeTNcZpMm3qfbk5TzN",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 201",
+            "rhsOperand": "201",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "P05 bernilai 57,12%",
+            "status": "pass",
+            "uid": "d-e8iOZLdEUdzVe2VwLcG"
+          },
+          {
+            "description": "fired_rules P05 adalah R14 dan R21",
+            "status": "pass",
+            "uid": "hnK7l5-G9T1mCCh46uaDy"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.1396285,
+        "name": "BB-35 Kirim jawaban dengan riwayat S1 Informatika",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/02 Konsultasi/BB-35 Kirim jawaban dengan riwayat S1 Informatika",
+        "path": "02 Konsultasi/BB-35 Kirim jawaban dengan riwayat S1 Informatika",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 Konsultasi/BB-35 Cek jawaban turunan tersimpan.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3333/v1/consultations/27ea1478-1ae0-42b9-a4a4-67f743dd09ce",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "1397",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "consultation_id": "27ea1478-1ae0-42b9-a4a4-67f743dd09ce",
+            "results": [
+              {
+                "rank": 1,
+                "career_code": "P05",
+                "career": "DevOps Engineer",
+                "combined_cf": 0.5712,
+                "percentage": 57.12,
+                "fired_rules": [
+                  {
+                    "code": "R14",
+                    "career": {
+                      "code": "P05",
+                      "title": "DevOps Engineer"
+                    },
+                    "expert_cf": 0.55,
+                    "conditions": [
+                      {
+                        "code": "G11",
+                        "name": "Menguasai CI/CD dan kontainerisasi (Docker)"
+                      },
+                      {
+                        "code": "G20",
+                        "name": "Menempuh pendidikan, pelatihan, atau sertifikasi jaringan, sistem operasi, atau komputasi awan"
+                      }
+                    ],
+                    "description": "JIKA Menguasai CI/CD dan kontainerisasi (Docker) DAN Menempuh pendidikan, pelatihan, atau sertifikasi jaringan, sistem operasi, atau komputasi awan MAKA DevOps Engineer"
+                  },
+                  {
+                    "code": "R21",
+                    "career": {
+                      "code": "P05",
+                      "title": "DevOps Engineer"
+                    },
+                    "expert_cf": 0.45,
+                    "conditions": [
+                      {
+                        "code": "G11",
+                        "name": "Menguasai CI/CD dan kontainerisasi (Docker)"
+                      },
+                      {
+                        "code": "G21",
+                        "name": "Menempuh pendidikan formal di bidang perangkat lunak (SMK RPL, D3 SI, S1 SI, atau S1 Informatika)"
+                      }
+                    ],
+                    "description": "JIKA Menguasai CI/CD dan kontainerisasi (Docker) DAN Menempuh pendidikan formal di bidang perangkat lunak (SMK RPL, D3 SI, S1 SI, atau S1 Informatika) MAKA DevOps Engineer"
+                  }
+                ],
+                "to_improve": [
+                  "G20"
+                ]
+              }
+            ],
+            "message": null,
+            "answers": [
+              {
+                "symptom_code": "G11",
+                "user_cf": 0.8
+              },
+              {
+                "symptom_code": "G15",
+                "user_cf": 0.6
+              },
+              {
+                "symptom_code": "G20",
+                "user_cf": 0.6
+              },
+              {
+                "symptom_code": "G21",
+                "user_cf": 1
+              }
+            ],
+            "educations": [
+              {
+                "education_code": "E07",
+                "status": "graduated"
+              }
+            ],
+            "saved": false
+          },
+          "url": "http://localhost/v1/consultations/27ea1478-1ae0-42b9-a4a4-67f743dd09ce",
+          "responseTime": 5,
+          "duration": 5,
+          "size": 1397
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "v93kXkyGgmZvGtvGP0vXb",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "answers memuat G20 bernilai 0.6",
+            "status": "pass",
+            "uid": "zlFAA0ld5ehQ12SDlQWJW"
+          },
+          {
+            "description": "answers memuat G21 bernilai 1",
+            "status": "pass",
+            "uid": "JabEIOajRGAAfAnpyaTvQ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.06773975,
+        "name": "BB-35 Cek jawaban turunan tersimpan",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/02 Konsultasi/BB-35 Cek jawaban turunan tersimpan",
+        "path": "02 Konsultasi/BB-35 Cek jawaban turunan tersimpan",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 Konsultasi/BB-40 Kirim G21 sebagai jawaban langsung.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/consultations",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "82",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"answers\": [\n    {\n      \"symptom_code\": \"G21\",\n      \"user_cf\": 1\n    }\n  ]\n}"
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {
+            "content-length": "215",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "errors": [
+              {
+                "field": "answers.0.symptom_code",
+                "message": "Gejala \"Menempuh pendidikan formal di bidang perangkat lunak (SMK RPL, D3 SI, S1 SI, atau S1 Informatika)\" (G21) hanya diturunkan dari riwayat pendidikan"
+              }
+            ]
+          },
+          "url": "http://localhost/v1/consultations",
+          "responseTime": 4,
+          "duration": 4,
+          "size": 215
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "lUZiT_-FPlOjv6xTij6a7",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 422",
+            "rhsOperand": "422",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Pesan menyebut nama dan kode gejala G21",
+            "status": "pass",
+            "uid": "ZlId-tz8_iUbjSUCfs7Yh"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.066091542,
+        "name": "BB-40 Kirim G21 sebagai jawaban langsung",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/02 Konsultasi/BB-40 Kirim G21 sebagai jawaban langsung",
+        "path": "02 Konsultasi/BB-40 Kirim G21 sebagai jawaban langsung",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 Profil pengguna/BB-26 Simpan konsultasi ke profil.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/consultations/e5800b09-2210-457c-b1c2-1f3e8264d30c/save",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Content-Length": "0",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "71",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "consultation_id": "e5800b09-2210-457c-b1c2-1f3e8264d30c",
+            "saved": true
+          },
+          "url": "http://localhost/v1/consultations/e5800b09-2210-457c-b1c2-1f3e8264d30c/save",
+          "responseTime": 7,
+          "duration": 7,
+          "size": 71
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "jTKLzteetxYq20LWOVZ4S",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "saved bernilai true",
+            "status": "pass",
+            "uid": "bnU5m9nTQsr77M2LwjZT8"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.068284,
+        "name": "BB-26 Simpan konsultasi ke profil",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/03 Profil pengguna/BB-26 Simpan konsultasi ke profil",
+        "path": "03 Profil pengguna/BB-26 Simpan konsultasi ke profil",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 Profil pengguna/BB-27 Simpan konsultasi tanpa token.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/consultations/e5800b09-2210-457c-b1c2-1f3e8264d30c/save",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Content-Length": "0",
+            "Accept": "application/json",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {
+            "content-length": "35",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "message": "Akses ini butuh login"
+          },
+          "url": "http://localhost/v1/consultations/e5800b09-2210-457c-b1c2-1f3e8264d30c/save",
+          "responseTime": 2,
+          "duration": 2,
+          "size": 35
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "VSWZtCp0R33bswJSSnuXx",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 401",
+            "rhsOperand": "401",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Respons berisi pesan kesalahan",
+            "status": "pass",
+            "uid": "J8TeYPG1QGxUeE26zNZf1"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.063952,
+        "name": "BB-27 Simpan konsultasi tanpa token",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/03 Profil pengguna/BB-27 Simpan konsultasi tanpa token",
+        "path": "03 Profil pengguna/BB-27 Simpan konsultasi tanpa token",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 Profil pengguna/BB-28 Simpan konsultasi milik akun lain.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/consultations/e5800b09-2210-457c-b1c2-1f3e8264d30c/save",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Content-Length": "0",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 409,
+          "statusText": "Conflict",
+          "headers": {
+            "content-length": "53",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "message": "Konsultasi sudah tersimpan di akun lain"
+          },
+          "url": "http://localhost/v1/consultations/e5800b09-2210-457c-b1c2-1f3e8264d30c/save",
+          "responseTime": 4,
+          "duration": 4,
+          "size": 53
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "XhKWdSSBXEpeLUMaNAWMA",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 409",
+            "rhsOperand": "409",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Pesan: Konsultasi sudah tersimpan di akun lain",
+            "status": "pass",
+            "uid": "01Qr1GOe6GbbhCq_HxXlL"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.066009708,
+        "name": "BB-28 Simpan konsultasi milik akun lain",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/03 Profil pengguna/BB-28 Simpan konsultasi milik akun lain",
+        "path": "03 Profil pengguna/BB-28 Simpan konsultasi milik akun lain",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 Profil pengguna/BB-29 Ambil riwayat konsultasi pengguna.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3333/v1/me/consultations",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "285",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:05 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "data": [
+              {
+                "consultation_id": "e5800b09-2210-457c-b1c2-1f3e8264d30c",
+                "created_at": "2026-12-02T02:31:03.000+07:00",
+                "results": [
+                  {
+                    "rank": 1,
+                    "career_code": "P01",
+                    "career": "Frontend Developer",
+                    "percentage": 83.41
+                  },
+                  {
+                    "rank": 2,
+                    "career_code": "P02",
+                    "career": "Backend Developer",
+                    "percentage": 71.53
+                  }
+                ]
+              }
+            ]
+          },
+          "url": "http://localhost/v1/me/consultations",
+          "responseTime": 6,
+          "duration": 6,
+          "size": 285
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "wf5GaZjz1SA1YaY27z8si",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Data berisi tepat 1 butir, yaitu konsultasi yang disimpan",
+            "status": "pass",
+            "uid": "4x8Gpt8Gl9sMqXlwAomoN"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.068107792,
+        "name": "BB-29 Ambil riwayat konsultasi pengguna",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/03 Profil pengguna/BB-29 Ambil riwayat konsultasi pengguna",
+        "path": "03 Profil pengguna/BB-29 Ambil riwayat konsultasi pengguna",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "04 Pengelolaan gejala/BB-11 Tambah gejala tanpa token.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/symptoms",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "91",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"code\": \"G22\",\n  \"name\": \"Gejala uji\",\n  \"category\": \"skill\",\n  \"derived_only\": false\n}"
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {
+            "content-length": "35",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:05 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "message": "Akses ini butuh login"
+          },
+          "url": "http://localhost/v1/symptoms",
+          "responseTime": 2,
+          "duration": 2,
+          "size": 35
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "cVC3XCbUYHBEhbNQZNeOI",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 401",
+            "rhsOperand": "401",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Respons berisi pesan kesalahan",
+            "status": "pass",
+            "uid": "lGgUdHYnB8mwj1THI4F8F"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.064732834,
+        "name": "BB-11 Tambah gejala tanpa token",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/04 Pengelolaan gejala/BB-11 Tambah gejala tanpa token",
+        "path": "04 Pengelolaan gejala/BB-11 Tambah gejala tanpa token",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "04 Pengelolaan gejala/BB-30 Tambah gejala sebagai pengguna biasa.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/symptoms",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "91",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"code\": \"G22\",\n  \"name\": \"Gejala uji\",\n  \"category\": \"skill\",\n  \"derived_only\": false\n}"
+        },
+        "response": {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": {
+            "content-length": "40",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:05 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "message": "Akses ini butuh role admin"
+          },
+          "url": "http://localhost/v1/symptoms",
+          "responseTime": 4,
+          "duration": 4,
+          "size": 40
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "vzmBH_-9qN7SBQJoAvkhp",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 403",
+            "rhsOperand": "403",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Respons berisi pesan kesalahan",
+            "status": "pass",
+            "uid": "asqyV89sW1kGsE8SdAmCo"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.065682542,
+        "name": "BB-30 Tambah gejala sebagai pengguna biasa",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/04 Pengelolaan gejala/BB-30 Tambah gejala sebagai pengguna biasa",
+        "path": "04 Pengelolaan gejala/BB-30 Tambah gejala sebagai pengguna biasa",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "04 Pengelolaan gejala/BB-12 Tambah gejala sebagai admin.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/symptoms",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "91",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"code\": \"G22\",\n  \"name\": \"Gejala uji\",\n  \"category\": \"skill\",\n  \"derived_only\": false\n}"
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "content-length": "118",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:05 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "id": "75f88993-9083-4e88-be24-085ea9f4fccb",
+            "code": "G22",
+            "name": "Gejala uji",
+            "category": "skill",
+            "derived_only": false
+          },
+          "url": "http://localhost/v1/symptoms",
+          "responseTime": 13,
+          "duration": 13,
+          "size": 118
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "7sNV1ELzDCPRgpnPXIobt",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 201",
+            "rhsOperand": "201",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Gejala G22 dibuat",
+            "status": "pass",
+            "uid": "25aefSnTxO9MQ_VRAfmn6"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.133920875,
+        "name": "BB-12 Tambah gejala sebagai admin",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/04 Pengelolaan gejala/BB-12 Tambah gejala sebagai admin",
+        "path": "04 Pengelolaan gejala/BB-12 Tambah gejala sebagai admin",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "04 Pengelolaan gejala/BB-16 Ubah gejala.bru"
+        },
+        "request": {
+          "method": "PUT",
+          "url": "http://localhost:3333/v1/symptoms/75f88993-9083-4e88-be24-085ea9f4fccb",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "98",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"code\": \"G22\",\n  \"name\": \"Gejala uji diubah\",\n  \"category\": \"skill\",\n  \"derived_only\": false\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "125",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:05 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "id": "75f88993-9083-4e88-be24-085ea9f4fccb",
+            "code": "G22",
+            "name": "Gejala uji diubah",
+            "category": "skill",
+            "derived_only": false
+          },
+          "url": "http://localhost/v1/symptoms/75f88993-9083-4e88-be24-085ea9f4fccb",
+          "responseTime": 10,
+          "duration": 10,
+          "size": 125
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "9jLnu2mm19ZQGzswRBwL-",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Nama gejala berubah",
+            "status": "pass",
+            "uid": "VpxKdbywAIDclhMFSDNpx"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.074268792,
+        "name": "BB-16 Ubah gejala",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/04 Pengelolaan gejala/BB-16 Ubah gejala",
+        "path": "04 Pengelolaan gejala/BB-16 Ubah gejala",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "04 Pengelolaan gejala/BB-17 Hapus gejala yang dipakai rule.bru"
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "http://localhost:3333/v1/symptoms/8e9babcb-d3a9-4bb1-9e26-eb97bf374537",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 409,
+          "statusText": "Conflict",
+          "headers": {
+            "content-length": "68",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:05 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "message": "Gejala masih dipakai rule sehingga tidak dapat dihapus"
+          },
+          "url": "http://localhost/v1/symptoms/8e9babcb-d3a9-4bb1-9e26-eb97bf374537",
+          "responseTime": 5,
+          "duration": 5,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "5WWVY763_kbQLMtMxAFSZ",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 409",
+            "rhsOperand": "409",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Pesan menyebut rule",
+            "status": "pass",
+            "uid": "oSHtqv4mTBeP8UXQoKwd2"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.067206166,
+        "name": "BB-17 Hapus gejala yang dipakai rule",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/04 Pengelolaan gejala/BB-17 Hapus gejala yang dipakai rule",
+        "path": "04 Pengelolaan gejala/BB-17 Hapus gejala yang dipakai rule",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "05 Pengelolaan karir/BB-14 Hapus karir yang dipakai rule.bru"
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "http://localhost:3333/v1/careers/620ef484-5d17-4054-8bf5-d76cf3ad74d6",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 409,
+          "statusText": "Conflict",
+          "headers": {
+            "content-length": "67",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:05 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "message": "Karir masih dipakai rule sehingga tidak dapat dihapus"
+          },
+          "url": "http://localhost/v1/careers/620ef484-5d17-4054-8bf5-d76cf3ad74d6",
+          "responseTime": 5,
+          "duration": 5,
+          "size": 67
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "xHMH6MTxF6maopApuRHgX",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 409",
+            "rhsOperand": "409",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Respons berisi pesan kesalahan",
+            "status": "pass",
+            "uid": "sWq5s1prMS8Om-k578gXX"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.066608875,
+        "name": "BB-14 Hapus karir yang dipakai rule",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/05 Pengelolaan karir/BB-14 Hapus karir yang dipakai rule",
+        "path": "05 Pengelolaan karir/BB-14 Hapus karir yang dipakai rule",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "05 Pengelolaan karir/BB-18 Tambah karir dengan kode yang sama.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/careers",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "66",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"code\": \"P01\",\n  \"title\": \"Duplikat\",\n  \"description\": \"Uji\"\n}"
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {
+            "content-length": "107",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:05 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "message": "Kode karir sudah digunakan",
+            "errors": [
+              {
+                "field": "code",
+                "message": "Kode karir sudah digunakan"
+              }
+            ]
+          },
+          "url": "http://localhost/v1/careers",
+          "responseTime": 5,
+          "duration": 5,
+          "size": 107
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "mZXpp9zx6BmCLTPMosv54",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 422",
+            "rhsOperand": "422",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Pesan: Kode karir sudah digunakan",
+            "status": "pass",
+            "uid": "7q1qJ-1mimfrJ01gyqKaN"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.067624833,
+        "name": "BB-18 Tambah karir dengan kode yang sama",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/05 Pengelolaan karir/BB-18 Tambah karir dengan kode yang sama",
+        "path": "05 Pengelolaan karir/BB-18 Tambah karir dengan kode yang sama",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "05 Pengelolaan karir/BB-19 Ubah deskripsi karir.bru"
+        },
+        "request": {
+          "method": "PUT",
+          "url": "http://localhost:3333/v1/careers/620ef484-5d17-4054-8bf5-d76cf3ad74d6",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "86",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"code\": \"P01\",\n  \"title\": \"Frontend Developer\",\n  \"description\": \"Deskripsi uji\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "117",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:05 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "id": "620ef484-5d17-4054-8bf5-d76cf3ad74d6",
+            "code": "P01",
+            "title": "Frontend Developer",
+            "description": "Deskripsi uji"
+          },
+          "url": "http://localhost/v1/careers/620ef484-5d17-4054-8bf5-d76cf3ad74d6",
+          "responseTime": 5,
+          "duration": 5,
+          "size": 117
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "UIPib4RIlAaxtaEeYEKL6",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Deskripsi karir berubah",
+            "status": "pass",
+            "uid": "ZmCQdNSFVmRNhybuVBL4k"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.068539,
+        "name": "BB-19 Ubah deskripsi karir",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/05 Pengelolaan karir/BB-19 Ubah deskripsi karir",
+        "path": "05 Pengelolaan karir/BB-19 Ubah deskripsi karir",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "05 Pengelolaan karir/Pembersihan Kembalikan deskripsi P01.bru"
+        },
+        "request": {
+          "method": "PUT",
+          "url": "http://localhost:3333/v1/careers/620ef484-5d17-4054-8bf5-d76cf3ad74d6",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "101",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"code\": \"P01\",\n  \"title\": \"Frontend Developer\",\n  \"description\": \"Membangun antarmuka pengguna\"\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "132",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:05 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "id": "620ef484-5d17-4054-8bf5-d76cf3ad74d6",
+            "code": "P01",
+            "title": "Frontend Developer",
+            "description": "Membangun antarmuka pengguna"
+          },
+          "url": "http://localhost/v1/careers/620ef484-5d17-4054-8bf5-d76cf3ad74d6",
+          "responseTime": 28,
+          "duration": 28,
+          "size": 132
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "qKAjYnl3sabYyvZ8zgeBv",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Deskripsi P01 kembali semula",
+            "status": "pass",
+            "uid": "haVUiyXD-7n7CEgg06eow"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.100900125,
+        "name": "Pembersihan Kembalikan deskripsi P01",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/05 Pengelolaan karir/Pembersihan Kembalikan deskripsi P01",
+        "path": "05 Pengelolaan karir/Pembersihan Kembalikan deskripsi P01",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "06 Pengelolaan rule/BB-13 Ubah CF pakar rule.bru"
+        },
+        "request": {
+          "method": "PUT",
+          "url": "http://localhost:3333/v1/rules/f85020a2-fe10-4777-aa00-4b64de6a2148",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "117",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"code\": \"R01\",\n  \"career_code\": \"P01\",\n  \"expert_cf\": 0.85,\n  \"symptoms\": [\n    \"G01\",\n    \"G05\",\n    \"G08\"\n  ]\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "156",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:05 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "id": "f85020a2-fe10-4777-aa00-4b64de6a2148",
+            "code": "R01",
+            "career_code": "P01",
+            "career": "Frontend Developer",
+            "expert_cf": 0.85,
+            "symptoms": [
+              "G01",
+              "G05",
+              "G08"
+            ]
+          },
+          "url": "http://localhost/v1/rules/f85020a2-fe10-4777-aa00-4b64de6a2148",
+          "responseTime": 47,
+          "duration": 47,
+          "size": 156
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "8CtLhVd7Hd64Kjzu3dJ4c",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "expert_cf bernilai 0.85",
+            "status": "pass",
+            "uid": "Fn_VKcS-q1d-i-9EBszxf"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.114127667,
+        "name": "BB-13 Ubah CF pakar rule",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/06 Pengelolaan rule/BB-13 Ubah CF pakar rule",
+        "path": "06 Pengelolaan rule/BB-13 Ubah CF pakar rule",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "06 Pengelolaan rule/Pembersihan Kembalikan CF pakar R01.bru"
+        },
+        "request": {
+          "method": "PUT",
+          "url": "http://localhost:3333/v1/rules/f85020a2-fe10-4777-aa00-4b64de6a2148",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "116",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"code\": \"R01\",\n  \"career_code\": \"P01\",\n  \"expert_cf\": 0.8,\n  \"symptoms\": [\n    \"G01\",\n    \"G05\",\n    \"G08\"\n  ]\n}"
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "155",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:05 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "id": "f85020a2-fe10-4777-aa00-4b64de6a2148",
+            "code": "R01",
+            "career_code": "P01",
+            "career": "Frontend Developer",
+            "expert_cf": 0.8,
+            "symptoms": [
+              "G01",
+              "G05",
+              "G08"
+            ]
+          },
+          "url": "http://localhost/v1/rules/f85020a2-fe10-4777-aa00-4b64de6a2148",
+          "responseTime": 10,
+          "duration": 10,
+          "size": 155
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "0vpv4lSqtdqgRd7mF0jca",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "expert_cf kembali ke 0.8",
+            "status": "pass",
+            "uid": "CotOczs93yQ0zUtu8y_1c"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.074865208,
+        "name": "Pembersihan Kembalikan CF pakar R01",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/06 Pengelolaan rule/Pembersihan Kembalikan CF pakar R01",
+        "path": "06 Pengelolaan rule/Pembersihan Kembalikan CF pakar R01",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "06 Pengelolaan rule/BB-20 Ambil daftar rule.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3333/v1/rules",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "3133",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:06 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "data": [
+              {
+                "id": "f85020a2-fe10-4777-aa00-4b64de6a2148",
+                "code": "R01",
+                "career_code": "P01",
+                "career": "Frontend Developer",
+                "expert_cf": 0.8,
+                "symptoms": [
+                  "G01",
+                  "G05",
+                  "G08"
+                ]
+              },
+              {
+                "id": "3416d855-9dad-44c7-bdfd-f01b16ead85d",
+                "code": "R02",
+                "career_code": "P01",
+                "career": "Frontend Developer",
+                "expert_cf": 0.75,
+                "symptoms": [
+                  "G05",
+                  "G16"
+                ]
+              },
+              {
+                "id": "25633925-be3f-4598-ae1a-b61eb30906e3",
+                "code": "R03",
+                "career_code": "P01",
+                "career": "Frontend Developer",
+                "expert_cf": 0.7,
+                "symptoms": [
+                  "G01",
+                  "G16"
+                ]
+              },
+              {
+                "id": "6a38bf10-5b86-42d8-8cf8-b0f4ef5d45b4",
+                "code": "R04",
+                "career_code": "P02",
+                "career": "Backend Developer",
+                "expert_cf": 0.95,
+                "symptoms": [
+                  "G02",
+                  "G04",
+                  "G10"
+                ]
+              },
+              {
+                "id": "aaaabdca-4794-47f4-8495-3c968bd40e76",
+                "code": "R05",
+                "career_code": "P02",
+                "career": "Backend Developer",
+                "expert_cf": 0.9,
+                "symptoms": [
+                  "G10",
+                  "G17"
+                ]
+              },
+              {
+                "id": "17f8ffeb-3b5e-482b-ac17-6539c5d10af9",
+                "code": "R06",
+                "career_code": "P02",
+                "career": "Backend Developer",
+                "expert_cf": 0.55,
+                "symptoms": [
+                  "G02",
+                  "G15"
+                ]
+              },
+              {
+                "id": "9747d0fb-141e-4395-a93d-f5184c73c762",
+                "code": "R07",
+                "career_code": "P03",
+                "career": "Mobile Developer",
+                "expert_cf": 0.95,
+                "symptoms": [
+                  "G06",
+                  "G13"
+                ]
+              },
+              {
+                "id": "b6495ec9-63d2-4b8a-8c54-4d74e6f96f2f",
+                "code": "R08",
+                "career_code": "P03",
+                "career": "Mobile Developer",
+                "expert_cf": 0.9,
+                "symptoms": [
+                  "G13",
+                  "G18"
+                ]
+              },
+              {
+                "id": "6d19348d-cc63-4b9e-b07d-89c64656087e",
+                "code": "R09",
+                "career_code": "P03",
+                "career": "Mobile Developer",
+                "expert_cf": 0.5,
+                "symptoms": [
+                  "G06",
+                  "G10"
+                ]
+              },
+              {
+                "id": "cfa753b6-a429-42c2-9567-d7fb4c99404e",
+                "code": "R10",
+                "career_code": "P04",
+                "career": "QA Engineer",
+                "expert_cf": 0.9,
+                "symptoms": [
+                  "G03",
+                  "G07"
+                ]
+              },
+              {
+                "id": "8128add1-7acc-45dd-bb54-b98557b8bce7",
+                "code": "R11",
+                "career_code": "P04",
+                "career": "QA Engineer",
+                "expert_cf": 0.95,
+                "symptoms": [
+                  "G07",
+                  "G14"
+                ]
+              },
+              {
+                "id": "2c3eb672-8861-4907-b5bf-8e93df0a8376",
+                "code": "R12",
+                "career_code": "P04",
+                "career": "QA Engineer",
+                "expert_cf": 0.8,
+                "symptoms": [
+                  "G14",
+                  "G19"
+                ]
+              },
+              {
+                "id": "90fd86a0-67cf-40e0-bb35-da16b7f64f78",
+                "code": "R13",
+                "career_code": "P05",
+                "career": "DevOps Engineer",
+                "expert_cf": 0.55,
+                "symptoms": [
+                  "G09",
+                  "G11",
+                  "G12"
+                ]
+              },
+              {
+                "id": "6a816a73-f907-44cd-aa84-ead65d40800d",
+                "code": "R14",
+                "career_code": "P05",
+                "career": "DevOps Engineer",
+                "expert_cf": 0.55,
+                "symptoms": [
+                  "G11",
+                  "G20"
+                ]
+              },
+              {
+                "id": "eadb20f7-3c65-43b5-b735-2dd793cacbf8",
+                "code": "R15",
+                "career_code": "P05",
+                "career": "DevOps Engineer",
+                "expert_cf": 0.55,
+                "symptoms": [
+                  "G12",
+                  "G20"
+                ]
+              },
+              {
+                "id": "54325334-c625-4cdd-bf3a-81785c4b882e",
+                "code": "R16",
+                "career_code": "P01",
+                "career": "Frontend Developer",
+                "expert_cf": 0.45,
+                "symptoms": [
+                  "G05",
+                  "G21"
+                ]
+              },
+              {
+                "id": "0d8be9f3-9fcd-4468-ab08-8962b72c1523",
+                "code": "R17",
+                "career_code": "P02",
+                "career": "Backend Developer",
+                "expert_cf": 0.45,
+                "symptoms": [
+                  "G10",
+                  "G21"
+                ]
+              },
+              {
+                "id": "cf8d1c30-b92a-432b-808d-cc36528309b5",
+                "code": "R18",
+                "career_code": "P03",
+                "career": "Mobile Developer",
+                "expert_cf": 0.45,
+                "symptoms": [
+                  "G13",
+                  "G21"
+                ]
+              },
+              {
+                "id": "f384a18b-9068-4f4b-9de1-69ac554ff5c4",
+                "code": "R19",
+                "career_code": "P04",
+                "career": "QA Engineer",
+                "expert_cf": 0.45,
+                "symptoms": [
+                  "G14",
+                  "G21"
+                ]
+              },
+              {
+                "id": "ac097bd8-a880-4f9b-9721-dc2b35796451",
+                "code": "R20",
+                "career_code": "P04",
+                "career": "QA Engineer",
+                "expert_cf": 0.45,
+                "symptoms": [
+                  "G19",
+                  "G21"
+                ]
+              },
+              {
+                "id": "affe0696-55e4-4073-981c-6153c1b6c045",
+                "code": "R21",
+                "career_code": "P05",
+                "career": "DevOps Engineer",
+                "expert_cf": 0.45,
+                "symptoms": [
+                  "G11",
+                  "G21"
+                ]
+              }
+            ]
+          },
+          "url": "http://localhost/v1/rules",
+          "responseTime": 10,
+          "duration": 10,
+          "size": 3133
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "yEcCrDED_CWBZ0XT_X7W_",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Data berisi 21 butir",
+            "status": "pass",
+            "uid": "StRTx8dIS8u6obQJTOiuj"
+          },
+          {
+            "description": "Setiap rule punya symptoms dan expert_cf",
+            "status": "pass",
+            "uid": "jVxvYaNpeCd5MfAD9LFG-"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.086282667,
+        "name": "BB-20 Ambil daftar rule",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/06 Pengelolaan rule/BB-20 Ambil daftar rule",
+        "path": "06 Pengelolaan rule/BB-20 Ambil daftar rule",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "06 Pengelolaan rule/BB-21 Tambah rule dengan gejala tidak dikenal.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/rules",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "105",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"code\": \"R22\",\n  \"career_code\": \"P01\",\n  \"expert_cf\": 0.5,\n  \"symptoms\": [\n    \"G01\",\n    \"G99\"\n  ]\n}"
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {
+            "content-length": "113",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:06 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "message": "Kode gejala tidak dikenali",
+            "errors": [
+              {
+                "field": "symptoms.1",
+                "message": "Kode gejala tidak dikenali"
+              }
+            ]
+          },
+          "url": "http://localhost/v1/rules",
+          "responseTime": 8,
+          "duration": 8,
+          "size": 113
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "3DMAwUM0FVajI6E32_cWr",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 422",
+            "rhsOperand": "422",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Pesan: Kode gejala tidak dikenali",
+            "status": "pass",
+            "uid": "QAp3wHXmLGIDjfTvG35C7"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.072790083,
+        "name": "BB-21 Tambah rule dengan gejala tidak dikenal",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/06 Pengelolaan rule/BB-21 Tambah rule dengan gejala tidak dikenal",
+        "path": "06 Pengelolaan rule/BB-21 Tambah rule dengan gejala tidak dikenal",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "06 Pengelolaan rule/BB-22 Ambil rule yang tidak ada.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3333/v1/rules/00000000-0000-0000-0000-000000000000",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {
+            "content-length": "34",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:06 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "message": "Data tidak ditemukan"
+          },
+          "url": "http://localhost/v1/rules/00000000-0000-0000-0000-000000000000",
+          "responseTime": 6,
+          "duration": 6,
+          "size": 34
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "-NWltyWVwtoooi6MCs9rp",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 404",
+            "rhsOperand": "404",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Respons berisi pesan kesalahan",
+            "status": "pass",
+            "uid": "FBg51qsos-9edf86H1vDh"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.067706959,
+        "name": "BB-22 Ambil rule yang tidak ada",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/06 Pengelolaan rule/BB-22 Ambil rule yang tidak ada",
+        "path": "06 Pengelolaan rule/BB-22 Ambil rule yang tidak ada",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "06 Pengelolaan rule/Persiapan Tambah rule R22.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/rules",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "105",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"code\": \"R22\",\n  \"career_code\": \"P01\",\n  \"expert_cf\": 0.5,\n  \"symptoms\": [\n    \"G01\",\n    \"G22\"\n  ]\n}"
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "content-length": "149",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:06 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "id": "eb5c1b2d-9202-4abb-93ec-89dc8687851a",
+            "code": "R22",
+            "career_code": "P01",
+            "career": "Frontend Developer",
+            "expert_cf": 0.5,
+            "symptoms": [
+              "G01",
+              "G22"
+            ]
+          },
+          "url": "http://localhost/v1/rules",
+          "responseTime": 11,
+          "duration": 11,
+          "size": 149
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "2j9P2MTt7Ja5G4yTZow-Y",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 201",
+            "rhsOperand": "201",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Rule R22 dibuat",
+            "status": "pass",
+            "uid": "K0PA3ASZXRlDZijRd_hgj"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.132125916,
+        "name": "Persiapan Tambah rule R22",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/06 Pengelolaan rule/Persiapan Tambah rule R22",
+        "path": "06 Pengelolaan rule/Persiapan Tambah rule R22",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "06 Pengelolaan rule/BB-23 Hapus rule.bru"
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "http://localhost:3333/v1/rules/eb5c1b2d-9202-4abb-93ec-89dc8687851a",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "35",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:06 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "message": "Rule berhasil dihapus"
+          },
+          "url": "http://localhost/v1/rules/eb5c1b2d-9202-4abb-93ec-89dc8687851a",
+          "responseTime": 7,
+          "duration": 7,
+          "size": 35
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "T3VWYmR_4Repgb-90mONJ",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Respons berisi pesan",
+            "status": "pass",
+            "uid": "z9Cui_6CVegI_KNNgCkdE"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.068970459,
+        "name": "BB-23 Hapus rule",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/06 Pengelolaan rule/BB-23 Hapus rule",
+        "path": "06 Pengelolaan rule/BB-23 Hapus rule",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "07 Pengelolaan riwayat pendidikan/BB-36 Tambah riwayat pendidikan.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/educations",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "282",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"code\": \"E08\",\n  \"name\": \"D4 Teknik Informatika\",\n  \"allows_ongoing\": true,\n  \"symptoms\": [\n    {\n      \"symptom_code\": \"G15\",\n      \"cf_graduated\": 0.6,\n      \"cf_ongoing\": 0\n    },\n    {\n      \"symptom_code\": \"G21\",\n      \"cf_graduated\": 1,\n      \"cf_ongoing\": 0.6\n    }\n  ]\n}"
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "content-length": "238",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:06 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "id": "a47e70ca-8afe-4868-a532-1e5a0f0334fe",
+            "code": "E08",
+            "name": "D4 Teknik Informatika",
+            "allows_ongoing": true,
+            "symptoms": [
+              {
+                "symptom_code": "G15",
+                "cf_graduated": 0.6,
+                "cf_ongoing": 0
+              },
+              {
+                "symptom_code": "G21",
+                "cf_graduated": 1,
+                "cf_ongoing": 0.6
+              }
+            ]
+          },
+          "url": "http://localhost/v1/educations",
+          "responseTime": 10,
+          "duration": 10,
+          "size": 238
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "5X8VWkMYVQ6NrxrXV39LQ",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 201",
+            "rhsOperand": "201",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "symptoms berisi 2 butir, yaitu G15 dan G21",
+            "status": "pass",
+            "uid": "PRQnJcWKfp_yHnDb8Mjia"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.1309925,
+        "name": "BB-36 Tambah riwayat pendidikan",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/07 Pengelolaan riwayat pendidikan/BB-36 Tambah riwayat pendidikan",
+        "path": "07 Pengelolaan riwayat pendidikan/BB-36 Tambah riwayat pendidikan",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "07 Pengelolaan riwayat pendidikan/BB-37 Petakan riwayat ke gejala nonpendidikan.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/educations",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "191",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"code\": \"E09\",\n  \"name\": \"D4 Teknik Informatika\",\n  \"allows_ongoing\": true,\n  \"symptoms\": [\n    {\n      \"symptom_code\": \"G05\",\n      \"cf_graduated\": 0.6,\n      \"cf_ongoing\": 0\n    }\n  ]\n}"
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {
+            "content-length": "138",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:06 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "message": "Gejala bukan kategori pendidikan",
+            "errors": [
+              {
+                "field": "symptoms.0.symptom_code",
+                "message": "Gejala bukan kategori pendidikan"
+              }
+            ]
+          },
+          "url": "http://localhost/v1/educations",
+          "responseTime": 6,
+          "duration": 6,
+          "size": 138
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "3eql02b8O2yjr1UH8Lw5W",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 422",
+            "rhsOperand": "422",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Pesan: Gejala bukan kategori pendidikan",
+            "status": "pass",
+            "uid": "5V8fr5D5DouHsNopCAZRF"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.067735042,
+        "name": "BB-37 Petakan riwayat ke gejala nonpendidikan",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/07 Pengelolaan riwayat pendidikan/BB-37 Petakan riwayat ke gejala nonpendidikan",
+        "path": "07 Pengelolaan riwayat pendidikan/BB-37 Petakan riwayat ke gejala nonpendidikan",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "07 Pengelolaan riwayat pendidikan/BB-38 Petakan riwayat dengan CF di luar skala.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3333/v1/educations",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Content-Length": "191",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"code\": \"E09\",\n  \"name\": \"D4 Teknik Informatika\",\n  \"allows_ongoing\": true,\n  \"symptoms\": [\n    {\n      \"symptom_code\": \"G15\",\n      \"cf_graduated\": 0.7,\n      \"cf_ongoing\": 0\n    }\n  ]\n}"
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {
+            "content-length": "128",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:06 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "message": "Nilai CF tidak sesuai skala",
+            "errors": [
+              {
+                "field": "symptoms.0.cf_graduated",
+                "message": "Nilai CF tidak sesuai skala"
+              }
+            ]
+          },
+          "url": "http://localhost/v1/educations",
+          "responseTime": 4,
+          "duration": 4,
+          "size": 128
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "xQkK4XzL3bLVkKDPjnp2R",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 422",
+            "rhsOperand": "422",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Pesan: Nilai CF tidak sesuai skala",
+            "status": "pass",
+            "uid": "elSgObmE9-EioatnuQXkm"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.066279042,
+        "name": "BB-38 Petakan riwayat dengan CF di luar skala",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/07 Pengelolaan riwayat pendidikan/BB-38 Petakan riwayat dengan CF di luar skala",
+        "path": "07 Pengelolaan riwayat pendidikan/BB-38 Petakan riwayat dengan CF di luar skala",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "07 Pengelolaan riwayat pendidikan/BB-39 Hapus riwayat yang dipakai konsultasi.bru"
+        },
+        "request": {
+          "method": "DELETE",
+          "url": "http://localhost:3333/v1/educations/c511512a-f7f3-4f89-8bf9-536da88e3438",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 409,
+          "statusText": "Conflict",
+          "headers": {
+            "content-length": "86",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:06 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "message": "Riwayat pendidikan sudah dipakai konsultasi sehingga tidak dapat dihapus"
+          },
+          "url": "http://localhost/v1/educations/c511512a-f7f3-4f89-8bf9-536da88e3438",
+          "responseTime": 5,
+          "duration": 5,
+          "size": 86
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "7jRPdm-bDZ68OZgOtoopT",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 409",
+            "rhsOperand": "409",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Respons berisi pesan kesalahan",
+            "status": "pass",
+            "uid": "clciptkCPGfL-UpGYQKOk"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.076055292,
+        "name": "BB-39 Hapus riwayat yang dipakai konsultasi",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/07 Pengelolaan riwayat pendidikan/BB-39 Hapus riwayat yang dipakai konsultasi",
+        "path": "07 Pengelolaan riwayat pendidikan/BB-39 Hapus riwayat yang dipakai konsultasi",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "08 Pemantauan/BB-15 Ambil semua konsultasi.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3333/v1/consultations",
+          "headers": {
+            "User-Agent": "bruno-runtime/4.4.0",
+            "Accept-Encoding": "gzip, compress, deflate, br",
+            "Host": "localhost:3333",
+            "Connection": "keep-alive",
+            "Accept": "application/json",
+            "Authorization": "Bearer ********",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "content-length": "901",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Tue, 01 Dec 2026 19:31:06 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5"
+          },
+          "data": {
+            "data": [
+              {
+                "consultation_id": "213562fb-8472-4429-afbe-8d28331245eb",
+                "created_at": "2026-12-02T02:31:04.000+07:00",
+                "results": [
+                  {
+                    "rank": 1,
+                    "career_code": "P05",
+                    "career": "DevOps Engineer",
+                    "percentage": 44
+                  }
+                ],
+                "user": {
+                  "name": "Ani",
+                  "email": "ani@mail.com"
+                }
+              },
+              {
+                "consultation_id": "27ea1478-1ae0-42b9-a4a4-67f743dd09ce",
+                "created_at": "2026-12-02T02:31:04.000+07:00",
+                "results": [
+                  {
+                    "rank": 1,
+                    "career_code": "P05",
+                    "career": "DevOps Engineer",
+                    "percentage": 57.12
+                  }
+                ],
+                "user": null
+              },
+              {
+                "consultation_id": "dbc09204-f2e7-4329-8485-1306350bc42c",
+                "created_at": "2026-12-02T02:31:03.000+07:00",
+                "results": [],
+                "user": null
+              },
+              {
+                "consultation_id": "e5800b09-2210-457c-b1c2-1f3e8264d30c",
+                "created_at": "2026-12-02T02:31:03.000+07:00",
+                "results": [
+                  {
+                    "rank": 1,
+                    "career_code": "P01",
+                    "career": "Frontend Developer",
+                    "percentage": 83.41
+                  },
+                  {
+                    "rank": 2,
+                    "career_code": "P02",
+                    "career": "Backend Developer",
+                    "percentage": 71.53
+                  }
+                ],
+                "user": {
+                  "name": "Budi",
+                  "email": "budi@mail.com"
+                }
+              }
+            ]
+          },
+          "url": "http://localhost/v1/consultations",
+          "responseTime": 10,
+          "duration": 10,
+          "size": 901
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [
+          {
+            "uid": "nCmUjMSJyucl4rz8rbMAg",
+            "lhsExpr": "res.status",
+            "rhsExpr": "eq 200",
+            "rhsOperand": "200",
+            "operator": "eq",
+            "status": "pass"
+          }
+        ],
+        "testResults": [
+          {
+            "description": "Data tidak kosong",
+            "status": "pass",
+            "uid": "0I2GkNJ4OvC72TJiuBCZk"
+          },
+          {
+            "description": "Setiap butir punya consultation_id, created_at, results, dan user",
+            "status": "pass",
+            "uid": "jaKnr0XigVxOIB5U2_g-Q"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.08322325,
+        "name": "BB-15 Ambil semua konsultasi",
+        "suitename": "/Users/bariqdharmawan/Documents/GitHub/api-collection-kodekembara/08 Pemantauan/BB-15 Ambil semua konsultasi",
+        "path": "08 Pemantauan/BB-15 Ambil semua konsultasi",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 51,
+      "passedRequests": 51,
+      "failedRequests": 0,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 51,
+      "passedAssertions": 51,
+      "failedAssertions": 0,
+      "totalTests": 62,
+      "passedTests": 62,
+      "failedTests": 0,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]
