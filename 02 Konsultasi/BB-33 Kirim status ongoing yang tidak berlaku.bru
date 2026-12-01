@@ -36,8 +36,8 @@ assert {
 }
 
 tests {
-  test("Pesan: Status sedang ditempuh tidak berlaku untuk riwayat ini", function () {
-    expect(res.getBody().message).to.equal("Status sedang ditempuh tidak berlaku untuk riwayat ini");
+  test("Pesan: Status sedang ditempuh tidak berlaku untuk riwayat SMA (E01)", function () {
+    expect(res.getBody().errors[0].message).to.equal("Status sedang ditempuh tidak berlaku untuk riwayat SMA (E01)");
   });
 }
 
@@ -48,5 +48,5 @@ settings {
 
 docs {
   - Skenario: Jawaban G11 0.8, riwayat E01 ongoing.
-  - Hasil yang diharapkan: 422, "Status sedang ditempuh tidak berlaku untuk riwayat ini".
+  - Hasil yang diharapkan: 422, "Status sedang ditempuh tidak berlaku untuk riwayat SMA (E01)".
 }
