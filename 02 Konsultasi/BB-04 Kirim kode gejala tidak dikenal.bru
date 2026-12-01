@@ -31,7 +31,7 @@ assert {
 
 tests {
   test("Pesan: Kode gejala tidak dikenali", function () {
-    expect(res.getBody().message).to.equal("Kode gejala tidak dikenali");
+    expect(res.getBody().errors[0].message).to.equal("Kode gejala tidak dikenali");
   });
 }
 

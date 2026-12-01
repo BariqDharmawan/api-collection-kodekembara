@@ -37,7 +37,7 @@ assert {
 
 tests {
   test("Pesan: Kode riwayat pendidikan tidak dikenali", function () {
-    expect(res.getBody().message).to.equal("Kode riwayat pendidikan tidak dikenali");
+    expect(res.getBody().errors[0].message).to.equal("Kode riwayat pendidikan tidak dikenali");
   });
 }
 

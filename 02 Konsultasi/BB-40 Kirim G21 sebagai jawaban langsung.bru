@@ -31,7 +31,7 @@ assert {
 
 tests {
   test("Pesan: G21 hanya diturunkan dari riwayat pendidikan", function () {
-    expect(res.getBody().message).to.equal("G21 hanya diturunkan dari riwayat pendidikan");
+    expect(res.getBody().errors[0].message).to.equal("G21 hanya diturunkan dari riwayat pendidikan");
   });
 }
 
