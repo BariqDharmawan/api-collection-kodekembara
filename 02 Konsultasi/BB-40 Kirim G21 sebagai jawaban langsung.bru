@@ -30,8 +30,8 @@ assert {
 }
 
 tests {
-  test("Pesan: G21 hanya diturunkan dari riwayat pendidikan", function () {
-    expect(res.getBody().errors[0].message).to.equal("G21 hanya diturunkan dari riwayat pendidikan");
+  test("Pesan menyebut nama dan kode gejala G21", function () {
+    expect(res.getBody().errors[0].message).to.equal('Gejala "Menempuh pendidikan formal di bidang perangkat lunak (SMK RPL, D3 SI, S1 SI, atau S1 Informatika)" (G21) hanya diturunkan dari riwayat pendidikan');
   });
 }
 
@@ -42,5 +42,5 @@ settings {
 
 docs {
   - Skenario: G21 dengan user_cf 1 di answers.
-  - Hasil yang diharapkan: 422, "G21 hanya diturunkan dari riwayat pendidikan".
+  - Hasil yang diharapkan: 422, 'Gejala "Menempuh pendidikan formal di bidang perangkat lunak (SMK RPL, D3 SI, S1 SI, atau S1 Informatika)" (G21) hanya diturunkan dari riwayat pendidikan'.
 }
