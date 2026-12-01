@@ -1,0 +1,46 @@
+meta {
+  name: BB-04 Kirim kode gejala tidak dikenal
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "answers": [
+      {
+        "symptom_code": "G99",
+        "user_cf": 0.8
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+tests {
+  test("Pesan: Kode gejala tidak dikenali", function () {
+    expect(res.getBody().message).to.equal("Kode gejala tidak dikenali");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: G99 dengan user_cf 0.8.
+  - Hasil yang diharapkan: 422, "Kode gejala tidak dikenali".
+}

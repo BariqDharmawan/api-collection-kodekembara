@@ -1,0 +1,39 @@
+meta {
+  name: BB-22 Ambil rule yang tidak ada
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{APP_DOMAIN}}/v1/rules/00000000-0000-0000-0000-000000000000
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 404
+}
+
+tests {
+  test("Respons berisi pesan kesalahan", function () {
+    expect(res.getBody().message).to.be.a("string").and.not.be.empty;
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: GET /v1/rules/00000000-0000-0000-0000-000000000000.
+  - Hasil yang diharapkan: 404.
+}

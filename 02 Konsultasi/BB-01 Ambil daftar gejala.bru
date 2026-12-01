@@ -1,0 +1,40 @@
+meta {
+  name: BB-01 Ambil daftar gejala
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{APP_DOMAIN}}/v1/symptoms
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Data berisi 21 butir", function () {
+    expect(res.getBody().data).to.have.lengthOf(21);
+  });
+
+  test("answer_options punya 4 kategori", function () {
+    const categories = Object.keys(res.getBody().answer_options);
+    expect(categories).to.have.members(["interest", "skill", "experience", "education"]);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: GET /v1/symptoms.
+  - Hasil yang diharapkan: 200, data berisi 21 butir, answer_options punya 4 kategori.
+}

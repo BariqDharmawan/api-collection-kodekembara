@@ -1,0 +1,58 @@
+meta {
+  name: BB-31 Kirim konsultasi sebagai pengguna login
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{user2Token}}
+}
+
+body:json {
+  {
+    "answers": [
+      {
+        "symptom_code": "G11",
+        "user_cf": 0.8
+      },
+      {
+        "symptom_code": "G20",
+        "user_cf": 0.8
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  bru.setVar("userConsultationId", res.getBody().consultation_id);
+}
+
+tests {
+  test("Respons berisi consultation_id", function () {
+    expect(res.getBody().consultation_id).to.be.a("string").and.not.be.empty;
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: POST /v1/consultations dengan token {{user2Token}}, jawaban G11 0.8 dan G20 0.8.
+  - Hasil yang diharapkan: 201. consultation_id disimpan ke userConsultationId.
+}

@@ -1,0 +1,47 @@
+meta {
+  name: BB-19 Ubah deskripsi karir
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{APP_DOMAIN}}/v1/careers/{{idP01}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "code": "P01",
+    "title": "Frontend Developer",
+    "description": "Deskripsi uji"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Deskripsi karir berubah", function () {
+    expect(res.getBody().description).to.equal("Deskripsi uji");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: PUT /v1/careers/{{idP01}} dengan { code: "P01", title: "Frontend Developer", description: "Deskripsi uji" }.
+  - Hasil yang diharapkan: 200, deskripsi berubah.
+}

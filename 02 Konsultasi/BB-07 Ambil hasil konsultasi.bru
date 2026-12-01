@@ -1,0 +1,45 @@
+meta {
+  name: BB-07 Ambil hasil konsultasi
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{APP_DOMAIN}}/v1/consultations/{{guestConsultationId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Persentase sama dengan BB-02", function () {
+    const results = res.getBody().results.map((row) => [row.rank, row.career_code, row.percentage]);
+    expect(results).to.be.an("array").that.is.not.empty;
+    expect(results).to.deep.equal(bru.getVar("guestResults"));
+  });
+
+  test("answers berisi 9 butir", function () {
+    expect(res.getBody().answers).to.have.lengthOf(9);
+  });
+
+  test("saved bernilai false", function () {
+    expect(res.getBody().saved).to.equal(false);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: GET /v1/consultations/{{guestConsultationId}}.
+  - Hasil yang diharapkan: 200, persentase sama dengan BB-02, answers berisi 9 butir, saved false.
+}

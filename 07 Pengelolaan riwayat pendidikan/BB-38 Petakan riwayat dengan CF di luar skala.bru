@@ -1,0 +1,54 @@
+meta {
+  name: BB-38 Petakan riwayat dengan CF di luar skala
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/educations
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "code": "E09",
+    "name": "D4 Teknik Informatika",
+    "allows_ongoing": true,
+    "symptoms": [
+      {
+        "symptom_code": "G15",
+        "cf_graduated": 0.7,
+        "cf_ongoing": 0
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+tests {
+  test("Pesan: Nilai CF tidak sesuai skala", function () {
+    expect(res.getBody().message).to.equal("Nilai CF tidak sesuai skala");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: Body serupa dengan BB-36, dengan code "E09" dan pemetaan G15 dengan cf_graduated 0.7.
+  - Hasil yang diharapkan: 422, "Nilai CF tidak sesuai skala".
+}

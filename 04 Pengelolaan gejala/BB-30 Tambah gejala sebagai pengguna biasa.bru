@@ -1,0 +1,48 @@
+meta {
+  name: BB-30 Tambah gejala sebagai pengguna biasa
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/symptoms
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+body:json {
+  {
+    "code": "G22",
+    "name": "Gejala uji",
+    "category": "skill",
+    "derived_only": false
+  }
+}
+
+assert {
+  res.status: eq 403
+}
+
+tests {
+  test("Respons berisi pesan kesalahan", function () {
+    expect(res.getBody().message).to.be.a("string").and.not.be.empty;
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: Body yang sama dengan BB-11, dengan {{userToken}}.
+  - Hasil yang diharapkan: 403.
+}

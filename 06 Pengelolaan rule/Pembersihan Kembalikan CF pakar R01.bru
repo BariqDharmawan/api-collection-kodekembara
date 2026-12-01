@@ -1,0 +1,47 @@
+meta {
+  name: Pembersihan Kembalikan CF pakar R01
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{APP_DOMAIN}}/v1/rules/{{idR01}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "code": "R01",
+    "career_code": "P01",
+    "expert_cf": 0.8,
+    "symptoms": [
+      "G01",
+      "G05",
+      "G08"
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("expert_cf kembali ke 0.8", function () {
+    expect(res.getBody().expert_cf).to.equal(0.8);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

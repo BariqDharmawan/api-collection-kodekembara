@@ -1,0 +1,39 @@
+meta {
+  name: BB-28 Simpan konsultasi milik akun lain
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations/{{guestConsultationId}}/save
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{user2Token}}
+}
+
+assert {
+  res.status: eq 409
+}
+
+tests {
+  test("Pesan: Konsultasi sudah tersimpan di akun lain", function () {
+    expect(res.getBody().message).to.equal("Konsultasi sudah tersimpan di akun lain");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: Request yang sama dengan BB-26, dengan {{user2Token}}.
+  - Hasil yang diharapkan: 409, "Konsultasi sudah tersimpan di akun lain".
+}

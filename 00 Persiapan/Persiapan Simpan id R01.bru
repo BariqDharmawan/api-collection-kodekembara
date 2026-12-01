@@ -1,0 +1,39 @@
+meta {
+  name: Persiapan Simpan id R01
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{APP_DOMAIN}}/v1/rules
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  const item = res.getBody().data.find((row) => row.code === "R01");
+  bru.setVar("idR01", item.id);
+}
+
+tests {
+  test("R01 ditemukan", function () {
+    expect(res.getBody().data.map((row) => row.code)).to.include("R01");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,35 @@
+meta {
+  name: BB-32 Cek konsultasi pengguna login tersimpan
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{APP_DOMAIN}}/v1/consultations/{{userConsultationId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("saved bernilai true", function () {
+    expect(res.getBody().saved).to.equal(true);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: GET /v1/consultations/{{userConsultationId}}.
+  - Hasil yang diharapkan: 200, saved true.
+}

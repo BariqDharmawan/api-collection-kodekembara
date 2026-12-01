@@ -1,0 +1,28 @@
+meta {
+  name: Pembersihan Hapus riwayat E08
+  type: http
+  seq: 1
+}
+
+delete {
+  url: {{APP_DOMAIN}}/v1/educations/{{idE08}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

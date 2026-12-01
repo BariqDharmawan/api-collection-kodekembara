@@ -1,0 +1,50 @@
+meta {
+  name: BB-06 Kirim jawaban tanpa rule terpenuhi
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "answers": [
+      {
+        "symptom_code": "G01",
+        "user_cf": 0.6
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("results kosong", function () {
+    expect(res.getBody().results).to.be.an("array").that.is.empty;
+  });
+
+  test("message tidak kosong", function () {
+    expect(res.getBody().message).to.be.a("string").and.not.be.empty;
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: Hanya G01 0.6.
+  - Hasil yang diharapkan: 200, results kosong, message tidak kosong.
+}

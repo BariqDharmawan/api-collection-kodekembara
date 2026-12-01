@@ -1,0 +1,62 @@
+meta {
+  name: BB-35 Kirim jawaban dengan riwayat S1 Informatika
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "answers": [
+      {
+        "symptom_code": "G11",
+        "user_cf": 0.8
+      }
+    ],
+    "educations": [
+      {
+        "education_code": "E07",
+        "status": "graduated"
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  bru.setVar("bb35ConsultationId", res.getBody().consultation_id);
+}
+
+tests {
+  test("P05 bernilai 57,12%", function () {
+    const result = res.getBody().results.find((row) => row.career_code === "P05");
+    expect(result.percentage).to.equal(57.12);
+  });
+
+  test("fired_rules P05 adalah R14 dan R21", function () {
+    const result = res.getBody().results.find((row) => row.career_code === "P05");
+    expect(result.fired_rules.map((rule) => rule.code)).to.have.members(["R14", "R21"]);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: Jawaban hanya G11 0.8 (G20 tidak dikirim), riwayat E07 graduated.
+  - Hasil yang diharapkan: 201, P05 57.12, fired_rules R14 dan R21. consultation_id disimpan ke bb35ConsultationId.
+}

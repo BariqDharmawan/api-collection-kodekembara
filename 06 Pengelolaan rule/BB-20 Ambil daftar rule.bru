@@ -1,0 +1,46 @@
+meta {
+  name: BB-20 Ambil daftar rule
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{APP_DOMAIN}}/v1/rules
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Data berisi 21 butir", function () {
+    expect(res.getBody().data).to.have.lengthOf(21);
+  });
+
+  test("Setiap rule punya symptoms dan expert_cf", function () {
+    res.getBody().data.forEach((rule) => {
+      expect(rule.symptoms).to.be.an("array").that.is.not.empty;
+      expect(rule.expert_cf).to.be.a("number");
+    });
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: GET /v1/rules.
+  - Hasil yang diharapkan: 200, 21 butir, semuanya punya symptoms dan expert_cf.
+}

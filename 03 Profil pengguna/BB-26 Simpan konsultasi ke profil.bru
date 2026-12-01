@@ -1,0 +1,39 @@
+meta {
+  name: BB-26 Simpan konsultasi ke profil
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations/{{guestConsultationId}}/save
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("saved bernilai true", function () {
+    expect(res.getBody().saved).to.equal(true);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: POST /v1/consultations/{{guestConsultationId}}/save dengan {{userToken}}.
+  - Hasil yang diharapkan: 200, saved true.
+}

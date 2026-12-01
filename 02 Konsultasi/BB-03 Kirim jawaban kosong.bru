@@ -1,0 +1,41 @@
+meta {
+  name: BB-03 Kirim jawaban kosong
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/consultations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "answers": []
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+tests {
+  test("Pesan: Jawaban wajib diisi", function () {
+    expect(res.getBody().message).to.equal("Jawaban wajib diisi");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: answers: [].
+  - Hasil yang diharapkan: 422, "Jawaban wajib diisi".
+}

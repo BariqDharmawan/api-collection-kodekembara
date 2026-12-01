@@ -1,0 +1,51 @@
+meta {
+  name: BB-21 Tambah rule dengan gejala tidak dikenal
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/rules
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "code": "R22",
+    "career_code": "P01",
+    "expert_cf": 0.5,
+    "symptoms": [
+      "G01",
+      "G99"
+    ]
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+tests {
+  test("Pesan: Kode gejala tidak dikenali", function () {
+    expect(res.getBody().message).to.equal("Kode gejala tidak dikenali");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: POST /v1/rules dengan { code: "R22", career_code: "P01", expert_cf: 0.5, symptoms: ["G01", "G99"] }.
+  - Hasil yang diharapkan: 422, "Kode gejala tidak dikenali".
+}

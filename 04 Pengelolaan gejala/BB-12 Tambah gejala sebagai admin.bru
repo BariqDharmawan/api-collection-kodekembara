@@ -1,0 +1,53 @@
+meta {
+  name: BB-12 Tambah gejala sebagai admin
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/symptoms
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "code": "G22",
+    "name": "Gejala uji",
+    "category": "skill",
+    "derived_only": false
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  bru.setVar("idG22", res.getBody().id);
+}
+
+tests {
+  test("Gejala G22 dibuat", function () {
+    expect(res.getBody().id).to.be.a("string").and.not.be.empty;
+    expect(res.getBody().code).to.equal("G22");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: Body yang sama dengan BB-11, dengan {{adminToken}}.
+  - Hasil yang diharapkan: 201. id disimpan ke idG22.
+}

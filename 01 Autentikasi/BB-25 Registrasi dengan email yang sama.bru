@@ -1,0 +1,43 @@
+meta {
+  name: BB-25 Registrasi dengan email yang sama
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/auth/register
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "name": "Budi",
+    "email": "budi@mail.com",
+    "password": "rahasia123"
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+tests {
+  test("Pesan: Email sudah digunakan", function () {
+    expect(res.getBody().message).to.equal("Email sudah digunakan");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: Register dengan email yang sama.
+  - Hasil yang diharapkan: 422, message = "Email sudah digunakan".
+}

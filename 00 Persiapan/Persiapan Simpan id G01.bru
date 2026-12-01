@@ -1,0 +1,35 @@
+meta {
+  name: Persiapan Simpan id G01
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{APP_DOMAIN}}/v1/symptoms
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  const item = res.getBody().data.find((row) => row.code === "G01");
+  bru.setVar("idG01", item.id);
+}
+
+tests {
+  test("G01 ditemukan", function () {
+    expect(res.getBody().data.map((row) => row.code)).to.include("G01");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,54 @@
+meta {
+  name: BB-37 Petakan riwayat ke gejala nonpendidikan
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/educations
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "code": "E09",
+    "name": "D4 Teknik Informatika",
+    "allows_ongoing": true,
+    "symptoms": [
+      {
+        "symptom_code": "G05",
+        "cf_graduated": 0.6,
+        "cf_ongoing": 0
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+tests {
+  test("Pesan: Gejala bukan kategori pendidikan", function () {
+    expect(res.getBody().message).to.equal("Gejala bukan kategori pendidikan");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: Body serupa dengan BB-36, dengan code "E09" dan satu pemetaan ke G05.
+  - Hasil yang diharapkan: 422, "Gejala bukan kategori pendidikan".
+}

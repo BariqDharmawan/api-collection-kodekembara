@@ -1,0 +1,39 @@
+meta {
+  name: BB-17 Hapus gejala yang dipakai rule
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{APP_DOMAIN}}/v1/symptoms/{{idG01}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 409
+}
+
+tests {
+  test("Pesan menyebut rule", function () {
+    expect(res.getBody().message.toLowerCase()).to.include("rule");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: DELETE /v1/symptoms/{{idG01}}.
+  - Hasil yang diharapkan: 409, pesan menyebut rule.
+}
