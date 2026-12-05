@@ -1,6 +1,6 @@
 # Koleksi Bruno KodeKembara
 
-Koleksi [Bruno](https://www.usebruno.com/) untuk menguji API KodeKembara versi Forward Chaining + Certainty Factor. Isinya skenario black box BB-01 sampai BB-40 dan 20 data uji akurasi DU-01 sampai DU-20 (folder `09 Uji akurasi`). Skenario dan hasil yang diharapkan tertulis di tab **Docs** setiap request BB dan DU.
+Koleksi [Bruno](https://www.usebruno.com/) untuk menguji API KodeKembara versi Forward Chaining + Certainty Factor. Isinya skenario black box BB-01 sampai BB-46 dan 20 data uji akurasi DU-01 sampai DU-20 (folder `09 Uji akurasi`). Skenario dan hasil yang diharapkan tertulis di tab **Docs** setiap request BB dan DU.
 
 ## Prasyarat
 

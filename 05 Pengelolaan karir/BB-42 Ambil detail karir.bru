@@ -1,0 +1,40 @@
+meta {
+  name: BB-42 Ambil detail karir
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{APP_DOMAIN}}/v1/careers/{{idP01}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Data karir P01 sesuai", function () {
+    expect(res.getBody()).to.deep.equal({
+      id: bru.getVar("idP01"),
+      code: "P01",
+      title: "Frontend Developer",
+      description: "Membangun antarmuka pengguna",
+    });
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: GET /v1/careers/{{idP01}} tanpa token.
+  - Hasil yang diharapkan: 200, { code: "P01", title: "Frontend Developer", description: "Membangun antarmuka pengguna" }. Deskripsi sudah dikembalikan oleh Pembersihan Kembalikan deskripsi P01.
+}

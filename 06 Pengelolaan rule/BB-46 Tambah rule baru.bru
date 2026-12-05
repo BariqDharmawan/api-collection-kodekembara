@@ -1,0 +1,73 @@
+meta {
+  name: BB-46 Tambah rule baru
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{APP_DOMAIN}}/v1/rules
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "code": "R22",
+    "career_code": "P01",
+    "expert_cf": 0.5,
+    "symptoms": [
+      "G01",
+      "G22"
+    ]
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  bru.setVar("idR22", res.getBody().id);
+}
+
+tests {
+  test("Rule R22 dibuat dengan id", function () {
+    expect(res.getBody().id).to.be.a("string").and.not.be.empty;
+    expect(res.getBody().code).to.equal("R22");
+  });
+
+  test("Karir P01 Frontend Developer", function () {
+    expect(res.getBody().career_code).to.equal("P01");
+    expect(res.getBody().career).to.equal("Frontend Developer");
+  });
+
+  test("expert_cf bernilai 0.5", function () {
+    expect(res.getBody().expert_cf).to.equal(0.5);
+  });
+
+  test("Gejala kondisi G01 dan G22", function () {
+    const symptoms = res.getBody().symptoms;
+    expect(symptoms.map((s) => s.symptom_code)).to.have.members(["G01", "G22"]);
+    symptoms.forEach((s) => {
+      expect(s.symptom_name).to.be.a("string").and.not.be.empty;
+    });
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: POST /v1/rules dengan {{adminToken}} dan { code: "R22", career_code: "P01", expert_cf: 0.5, symptoms: ["G01", "G22"] }. G22 dibuat oleh BB-12.
+  - Hasil yang diharapkan: 201, { code: "R22", career_code: "P01", career: "Frontend Developer", expert_cf: 0.5, symptoms: [{ symptom_code: "G01", symptom_name }, { symptom_code: "G22", symptom_name }] }. id disimpan ke idR22 dan dihapus lagi oleh BB-23.
+}

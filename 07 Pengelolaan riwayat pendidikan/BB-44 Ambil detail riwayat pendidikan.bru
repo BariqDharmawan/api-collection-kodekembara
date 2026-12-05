@@ -1,0 +1,47 @@
+meta {
+  name: BB-44 Ambil detail riwayat pendidikan
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{APP_DOMAIN}}/v1/educations/{{idE07}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Data riwayat E07 sesuai", function () {
+    const body = res.getBody();
+    expect(body.id).to.equal(bru.getVar("idE07"));
+    expect(body.code).to.equal("E07");
+    expect(body.name).to.equal("S1 Informatika");
+    expect(body.allows_ongoing).to.equal(true);
+  });
+
+  test("symptoms berisi pemetaan G15, G20, dan G21 beserta nilai CF-nya", function () {
+    expect(res.getBody().symptoms).to.deep.equal([
+      { symptom_code: "G15", cf_graduated: 0.6, cf_ongoing: 0 },
+      { symptom_code: "G20", cf_graduated: 0.6, cf_ongoing: 0 },
+      { symptom_code: "G21", cf_graduated: 1, cf_ongoing: 0.6 },
+    ]);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: GET /v1/educations/{{idE07}} tanpa token.
+  - Hasil yang diharapkan: 200, { code: "E07", name: "S1 Informatika", allows_ongoing: true }, symptoms berisi G15 (0.6, 0), G20 (0.6, 0), dan G21 (1, 0.6).
+}

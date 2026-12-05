@@ -1,0 +1,43 @@
+meta {
+  name: BB-41 Ambil daftar karir
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{APP_DOMAIN}}/v1/careers
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Data berisi 5 karir, P01 sampai P05, urut berdasarkan kode", function () {
+    const codes = res.getBody().data.map((row) => row.code);
+    expect(codes).to.deep.equal(["P01", "P02", "P03", "P04", "P05"]);
+  });
+
+  test("Setiap karir punya id, code, title, dan description", function () {
+    res.getBody().data.forEach((career) => {
+      expect(career).to.have.all.keys("id", "code", "title", "description");
+      expect(career.title).to.be.a("string").and.not.be.empty;
+    });
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: GET /v1/careers tanpa token.
+  - Hasil yang diharapkan: 200, 5 butir (P01 sampai P05) urut berdasarkan kode, setiap butir punya id, code, title, dan description.
+}

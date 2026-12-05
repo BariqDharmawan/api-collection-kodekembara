@@ -1,0 +1,48 @@
+meta {
+  name: BB-43 Ambil daftar riwayat pendidikan
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{APP_DOMAIN}}/v1/educations
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Data memuat E01 sampai E07", function () {
+    const codes = res.getBody().data.map((row) => row.code);
+    expect(codes).to.include.members(["E01", "E02", "E03", "E04", "E05", "E06", "E07"]);
+  });
+
+  test("Data urut berdasarkan kode", function () {
+    const codes = res.getBody().data.map((row) => row.code);
+    expect(codes).to.deep.equal([...codes].sort());
+  });
+
+  test("Setiap riwayat punya id, code, name, dan allows_ongoing boolean", function () {
+    res.getBody().data.forEach((education) => {
+      expect(education).to.have.all.keys("id", "code", "name", "allows_ongoing");
+      expect(education.allows_ongoing).to.be.a("boolean");
+    });
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: GET /v1/educations tanpa token.
+  - Hasil yang diharapkan: 200, memuat E01 sampai E07 urut berdasarkan kode, setiap butir punya id, code, name, dan allows_ongoing bertipe boolean. E08 dari BB-36 juga ikut tampil sampai dihapus di folder Pembersihan.
+}

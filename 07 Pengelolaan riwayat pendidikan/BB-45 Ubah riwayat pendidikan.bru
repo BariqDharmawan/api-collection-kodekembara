@@ -1,0 +1,75 @@
+meta {
+  name: BB-45 Ubah riwayat pendidikan
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{APP_DOMAIN}}/v1/educations/{{idE08}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "code": "E08",
+    "name": "D4 Rekayasa Perangkat Lunak",
+    "allows_ongoing": true,
+    "symptoms": [
+      {
+        "symptom_code": "G15",
+        "cf_graduated": 0.6,
+        "cf_ongoing": 0
+      },
+      {
+        "symptom_code": "G20",
+        "cf_graduated": 0.6,
+        "cf_ongoing": 0
+      },
+      {
+        "symptom_code": "G21",
+        "cf_graduated": 1,
+        "cf_ongoing": 0.6
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Nama riwayat berubah dan id tetap", function () {
+    const body = res.getBody();
+    expect(body.id).to.equal(bru.getVar("idE08"));
+    expect(body.code).to.equal("E08");
+    expect(body.name).to.equal("D4 Rekayasa Perangkat Lunak");
+  });
+
+  test("symptoms diganti menjadi G15, G20, dan G21", function () {
+    expect(res.getBody().symptoms).to.deep.equal([
+      { symptom_code: "G15", cf_graduated: 0.6, cf_ongoing: 0 },
+      { symptom_code: "G20", cf_graduated: 0.6, cf_ongoing: 0 },
+      { symptom_code: "G21", cf_graduated: 1, cf_ongoing: 0.6 },
+    ]);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  - Skenario: PUT /v1/educations/{{idE08}} dengan { code: "E08", name: "D4 Rekayasa Perangkat Lunak", allows_ongoing: true, symptoms: [{ symptom_code: "G15", cf_graduated: 0.6, cf_ongoing: 0 }, { symptom_code: "G20", cf_graduated: 0.6, cf_ongoing: 0 }, { symptom_code: "G21", cf_graduated: 1, cf_ongoing: 0.6 }] }. E08 dibuat oleh BB-36.
+  - Hasil yang diharapkan: 200, nama berubah, symptoms berisi 3 butir (G20 bertambah). E08 dihapus oleh Pembersihan Hapus riwayat E08.
+}
